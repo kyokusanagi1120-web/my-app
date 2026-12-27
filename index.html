@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="全息生命數字" />
-  <meta id="metaThemeColor" name="theme-color" content="#090d16" />
-  <title>全息圖生命數字 App｜林俊安生命數字課程完整詳解版</title>
+  <meta id="metaThemeColor" name="theme-color" content="#0b0f19" />
+  <title>全息圖生命數字 App｜課程完整進階版</title>
 
   <!-- 內嵌 SVG App 圖示（100% 離線可用） -->
   <link id="appIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Cpath d='M24 58 L64 26 L104 58' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 54 V100 H94 V54' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='64' y1='56' x2='64' y2='100' stroke='%23fff' stroke-width='6'/%3E%3Cline x1='34' y1='78' x2='94' y2='78' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E" />
@@ -16,12 +16,13 @@
 
   <style>
     /* ============================================================
-       1. 基礎設計系統變數（100% 純原生 CSS，零外部依賴）
+       1. 設計系統與核心變數（100% 原生 CSS，零外部依賴）
        ============================================================ */
     :root {
-      --bg-base: #090d16;
-      --bg-card: rgba(20, 29, 49, 0.8);
-      --bg-input: #0b1120;
+      --bg-base: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-glass: rgba(19, 26, 42, 0.86);
+      --bg-input: #0a0f1c;
       --border-subtle: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(148, 163, 184, 0.28);
       --text-main: #f8fafc;
@@ -29,26 +30,21 @@
       --text-muted: #94a3b8;
       --accent: #a855f7;
       --accent-dark: #6d28d9;
-      --accent-glow: rgba(168, 85, 247, 0.28);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
+      --accent-glow: rgba(168, 85, 247, 0.26);
+      --gold: #f59e0b;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --topbar-h: 60px;
-      --tabbar-h: 66px;
+      --topbar-h: 58px;
+      --tabbar-h: 64px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       background-color: #050810;
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
@@ -56,925 +52,486 @@
       overflow: hidden;
     }
 
-    /* 桌面置中顯示手機外框，手機端全螢幕滿版 */
     .app-viewport {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      width: 100%; height: 100%;
+      display: flex; justify-content: center; align-items: center;
       background:
         radial-gradient(circle at 20% 15%, var(--accent-glow), transparent 45%),
         radial-gradient(circle at 80% 85%, rgba(30, 41, 59, 0.55), transparent 50%),
         #050810;
-      transition: background 0.4s ease;
+      transition: background 0.35s ease;
     }
 
     .app-shell {
       position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: 480px;
+      width: 100%; height: 100%;
+      max-width: 500px;
       background:
-        radial-gradient(circle at 50% -8%, var(--accent-glow), transparent 40%),
+        radial-gradient(circle at 50% -8%, var(--accent-glow), transparent 38%),
         var(--bg-base);
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       overflow: hidden;
-      transition: background 0.4s ease;
     }
 
-    @media (min-width: 520px) {
-      .app-viewport { padding: 16px; }
+    @media (min-width: 540px) {
+      .app-viewport { padding: 14px; }
       .app-shell {
-        height: min(93vh, 900px);
-        border-radius: 34px;
+        height: min(94vh, 920px);
+        border-radius: 32px;
         border: 1px solid rgba(148, 163, 184, 0.24);
-        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
       }
     }
 
     /* ============================================================
-       2. 頂部 App Bar
+       2. 頂部標題列
        ============================================================ */
     .app-topbar {
       flex-shrink: 0;
-      padding: calc(10px + var(--safe-top)) 16px 10px;
+      padding: calc(8px + var(--safe-top)) 14px 8px;
       min-height: calc(var(--topbar-h) + var(--safe-top));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(9, 13, 22, 0.85);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
       z-index: 20;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand-group { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 34px; height: 34px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       box-shadow: 0 4px 14px var(--accent-glow);
       flex-shrink: 0;
-      transition: background 0.35s ease;
     }
+    .brand-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.2; white-space: nowrap; }
+    .brand-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .btn-install {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-top {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 7px 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
       transition: transform 0.15s ease, background 0.2s ease;
     }
-
-    .btn-install:active {
-      transform: scale(0.95);
-      background: rgba(255, 255, 255, 0.16);
-    }
+    .btn-top:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.16); }
 
     /* ============================================================
-       3. 主內容捲動區與卡片系統
+       3. 主捲動區、卡片與通用元件
        ============================================================ */
     .app-content {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
+      flex: 1; overflow-y: auto; overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding: 14px 14px calc(26px + var(--tabbar-h) + var(--safe-bottom)) 14px;
+      padding: 12px 13px calc(24px + var(--tabbar-h) + var(--safe-bottom));
     }
-
     .app-content::-webkit-scrollbar { width: 4px; }
-    .app-content::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
-      border-radius: 999px;
-    }
+    .app-content::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
 
-    .page-section {
-      display: none;
-      animation: pageFade 0.2s ease;
-    }
+    .page-section { display: none; animation: fadeIn 0.2s ease; }
     .page-section.active { display: block; }
-
-    @keyframes pageFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-card-glass);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24);
     }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-title { font-size: 14.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 7px; }
+    .title-bar { width: 4px; height: 15px; border-radius: 999px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+
+    /* 膠囊子分頁列 */
+    .pill-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      padding: 5px; border-radius: 16px;
+      background: rgba(10, 15, 28, 0.92);
+      border: 1px solid var(--border-subtle);
       margin-bottom: 12px;
     }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .pill-tab {
+      padding: 9px 4px; border-radius: 11px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .pill-tab.active {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff; box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    .title-bar {
-      width: 4px;
-      height: 16px;
-      border-radius: 999px;
-      background: var(--accent);
-      display: inline-block;
-    }
+    .calc-subpane { display: none; animation: fadeIn 0.18s ease; }
+    .calc-subpane.active { display: block; }
 
-    /* ============================================================
-       4. 表單與按鈕（大觸控目標）
-       ============================================================ */
-    .date-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
+    /* 表單控制項 */
+    .date-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 7px; margin-bottom: 9px; }
+    .field-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
     .input-control {
-      width: 100%;
-      height: 44px;
-      padding: 0 10px;
+      width: 100%; height: 42px; padding: 0 9px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--bg-input); color: #fff;
+      font-size: 14.5px; font-weight: 700; text-align: center;
+      outline: none; appearance: none; -webkit-appearance: none;
     }
+    .input-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .input-text { text-align: left; padding: 0 12px; font-size: 13.5px; font-weight: 600; }
+    .input-text::placeholder { color: #64748b; font-weight: 500; }
+    textarea.input-control { height: 100px; padding: 10px 12px; text-align: left; font-size: 12px; font-family: monospace; resize: vertical; }
 
-    .input-control:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .input-text {
-      text-align: left;
-      padding: 0 13px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .input-text::placeholder {
-      color: #64748b;
-      font-weight: 500;
-    }
-
-    .note-row {
-      display: flex;
-      gap: 8px;
-    }
-
+    .note-row { display: flex; gap: 7px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-sm);
-      border: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 42px; padding: 0 15px; border-radius: var(--radius-sm); border: none;
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px var(--accent-glow);
-      transition: transform 0.15s ease;
+      color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 5px 16px var(--accent-glow); transition: transform 0.15s ease;
     }
-
     .btn-primary:active { transform: scale(0.96); }
 
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 38px; padding: 0 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
+    .btn-secondary:active { background: rgba(255, 255, 255, 0.14); }
 
-    .btn-ghost:active { background: rgba(255, 255, 255, 0.12); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .btn-ghost:active { background: rgba(255, 255, 255, 0.14); }
 
     /* ============================================================
-       5. SVG 全息房子圖與步驟明細
+       4. 大師數徽章與提示卡
+       ============================================================ */
+    .master-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .master-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0f19; font-size: 11px; font-weight: 900;
+      margin-right: 6px; margin-bottom: 4px;
+    }
+
+    /* ============================================================
+       5. SVG 全息房子圖與逐層解讀
        ============================================================ */
     .svg-stage {
-      width: 100%;
-      border-radius: var(--radius-md);
-      background: rgba(7, 11, 20, 0.88);
+      width: 100%; border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.9);
       border: 1px solid var(--border-subtle);
-      padding: 8px 4px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      padding: 6px 2px;
+      display: flex; justify-content: center; align-items: center;
     }
+    .svg-stage svg { width: 100%; height: auto; display: block; user-select: none; }
+    .svg-clickable { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-clickable:hover { opacity: 0.85; }
 
-    .svg-stage svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      user-select: none;
-    }
-
-    .steps-toggle-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: rgba(11, 17, 32, 0.85);
-      color: var(--text-sub);
-      font-size: 12.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .steps-panel {
-      display: none;
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(7, 11, 20, 0.78);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      line-height: 1.7;
-      color: var(--text-sub);
-    }
-
-    .steps-panel.open { display: block; }
-
-    /* 主性格 / 入口碼 一鍵切換列 */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 16px;
-      background: rgba(11, 17, 32, 0.9);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-      color: #fff;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    /* ============================================================
-       6. 課程詳解角色卡與子分頁
-       ============================================================ */
-    .char-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    }
-
-    .char-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 18px 16px 16px;
-      color: #fff;
-    }
-
-    .char-hero-bgnum {
-      position: absolute;
-      right: 8px;
-      top: -16px;
-      font-size: 118px;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.12);
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.26);
-      margin-bottom: 6px;
-    }
-
-    .item-box {
-      position: relative;
-      z-index: 2;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: rgba(9, 13, 22, 0.34);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .tag-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .tag-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
-
-    /* 角色卡內部 4 個子分頁 */
-    .subtab-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 8px 10px;
-      background: rgba(9, 13, 22, 0.72);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .subtab-btn {
-      padding: 8px 4px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .subtab-btn.active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .subtab-body {
-      padding: 16px;
-    }
-
-    .subtab-pane {
-      display: none;
-      animation: pageFade 0.18s ease;
-    }
-
-    .subtab-pane.active { display: block; }
-
-    .ai-box {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .ai-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .prose-p {
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-      text-align: justify;
-    }
-    .prose-p:last-child { margin-bottom: 0; }
-
-    .section-subtitle {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff;
-      margin: 14px 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* 三軸光譜 */
-    .spectrum-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin-bottom: 14px;
-    }
-
-    .spectrum-row {
-      display: grid;
-      grid-template-columns: 56px 1fr 56px;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .spectrum-side {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .spectrum-side.left { text-align: right; }
-    .spectrum-side.right { text-align: left; }
-    .spectrum-side.strong { color: #fff; }
-
-    .spectrum-track {
-      position: relative;
-      height: 26px;
-      border-radius: 999px;
-      background: #0b1120;
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-
-    .spectrum-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .spectrum-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
-    }
-
-    /* 條列重點 */
-    .check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-
-    /* 人際配對徽章 */
-    .friends-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .friends-col {
-      background: rgba(9, 13, 22, 0.58);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .friends-col-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .badge-row {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .friend-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-strong);
-      background: #111a2e;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .friend-badge:active { transform: scale(0.92); }
-    .friend-badge .fb-num { font-size: 17px; font-weight: 900; line-height: 1.1; }
-    .friend-badge .fb-item { font-size: 9.5px; font-weight: 700; }
-
-    /* ============================================================
-       7. 圖鑑頁
-       ============================================================ */
-    .ency-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .ency-btn {
-      padding: 10px 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-sub);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .ency-btn:active { transform: scale(0.96); }
-    .ency-btn.active { color: #fff; }
-
-    /* ============================================================
-       8. 雙人配對頁
-       ============================================================ */
-    .pair-select-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pair-vs {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--accent);
-    }
-
-    .rel-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .rel-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .compare-axis {
-      background: rgba(9, 13, 22, 0.58);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .compare-axis-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .compare-bar-row {
-      display: grid;
-      grid-template-columns: 46px 1fr;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .compare-bar-row:last-child { margin-bottom: 0; }
-
-    /* ============================================================
-       9. 名單頁
-       ============================================================ */
-    .backup-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-
-    .btn-secondary {
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .history-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .history-main {
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
-
-    .btn-del {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid rgba(244, 63, 94, 0.28);
-      background: rgba(244, 63, 94, 0.12);
-      color: #fda4af;
-      font-size: 15px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* ============================================================
-       10. 底部固定四分頁導覽列 & Bottom Sheet & Toast
-       ============================================================ */
-    .app-tabbar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 25;
-      padding: 6px 8px calc(8px + var(--safe-bottom));
-      background: rgba(9, 13, 22, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
-
-    .tab-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-height: 50px;
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 14px;
-      cursor: pointer;
-      position: relative;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-
-    .tab-item .tab-ico { font-size: 19px; line-height: 1.1; }
-    .tab-item.active {
-      color: var(--accent);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .tab-badge {
-      position: absolute;
-      top: 4px;
-      right: 16%;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .tab-badge.hidden { display: none; }
-
-    .sheet-backdrop {
-      position: absolute;
-      inset: 0;
-      z-index: 50;
-      background: rgba(2, 6, 16, 0.74);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .sheet-backdrop.open { display: flex; }
-
-    .sheet-panel {
-      width: 100%;
-      max-height: 88%;
-      background: #0f172a;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      border-top: 1px solid rgba(148, 163, 184, 0.28);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      padding-bottom: var(--safe-bottom);
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .sheet-header {
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .sheet-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .sheet-body {
-      padding: 14px;
-      overflow-y: auto;
+    .pos-tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
       -webkit-overflow-scrolling: touch;
     }
+    .pos-tabs::-webkit-scrollbar { height: 3px; }
+    .pos-tab {
+      flex-shrink: 0; padding: 7px 11px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: rgba(10, 15, 28, 0.8);
+      color: var(--text-sub); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .pos-tab.active {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      border-color: var(--accent); color: #fff;
+    }
 
-    .guide-box {
+    .pos-detail-box {
       background: rgba(9, 13, 22, 0.65);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 13px;
-      margin-top: 12px;
+    }
+    .pos-grid-item {
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(19, 26, 42, 0.7); border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+    .pos-grid-item:last-child { margin-bottom: 0; }
+
+    /* ============================================================
+       6. 完整課程角色卡（含光譜、特質、職涯、人際）
+       ============================================================ */
+    .char-card {
+      background: var(--bg-card-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .char-hero { position: relative; overflow: hidden; padding: 16px 15px 14px; color: #fff; }
+    .char-hero-bgnum {
+      position: absolute; right: 8px; top: -14px;
+      font-size: 110px; font-weight: 900; color: rgba(255, 255, 255, 0.12);
+      line-height: 1; pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.28); margin-bottom: 5px;
+    }
+    .item-box {
+      position: relative; z-index: 2; margin-top: 10px; padding: 11px;
+      border-radius: var(--radius-md); background: rgba(9, 13, 22, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; gap: 11px;
+    }
+    .tag-row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .tag-pill {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
     }
 
-    .guide-steps {
-      padding-left: 18px;
-      font-size: 12.5px;
-      line-height: 1.7;
-      color: var(--text-sub);
+    .subtab-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 7px 9px; background: rgba(9, 13, 22, 0.72);
+      border-bottom: 1px solid var(--border-subtle);
     }
+    .subtab-btn {
+      padding: 7px 3px; border-radius: 9px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .subtab-btn.active { color: #fff; background: rgba(255, 255, 255, 0.13); }
+    .subtab-body { padding: 14px; }
+    .subtab-pane { display: none; animation: fadeIn 0.18s ease; }
+    .subtab-pane.active { display: block; }
+
+    .ai-box {
+      padding: 11px 13px; border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--accent);
+      margin-bottom: 12px;
+    }
+    .prose-p { font-size: 13px; line-height: 1.72; color: var(--text-sub); margin-bottom: 10px; text-align: justify; }
+    .prose-p:last-child { margin-bottom: 0; }
+    .section-subtitle { font-size: 12.5px; font-weight: 800; color: #fff; margin: 12px 0 7px; display: flex; align-items: center; gap: 6px; }
+
+    /* 三軸光譜 */
+    .spectrum-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+    .spectrum-row { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 7px; }
+    .spectrum-side { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .spectrum-side.left { text-align: right; }
+    .spectrum-side.right { text-align: left; }
+    .spectrum-side.strong { color: #fff; }
+    .spectrum-track {
+      position: relative; height: 24px; border-radius: 999px;
+      background: #0a0f1c; border: 1px solid var(--border-strong);
+      overflow: hidden; display: flex; align-items: center;
+    }
+    .spectrum-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .spectrum-label {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 10.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.55; color: #e2e8f0; font-weight: 600; }
+
+    .friends-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .friends-col {
+      background: rgba(9, 13, 22, 0.6); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 11px 6px; text-align: center;
+    }
+    .badge-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .friend-badge {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1.5px solid var(--border-strong); background: #111a2e; color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .friend-badge .fb-num { font-size: 16px; font-weight: 900; line-height: 1.1; }
+    .friend-badge .fb-item { font-size: 9.5px; font-weight: 700; }
+
+    /* ============================================================
+       7. 流年 / 流月 / 流日 & 九宮格 & 姓名數 專用樣式
+       ============================================================ */
+    .fortune-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .fortune-tile {
+      background: rgba(10, 15, 28, 0.85); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 12px; cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .fortune-tile.active { border-color: var(--accent); background: rgba(19, 26, 42, 0.95); }
+    .fortune-tile:active { transform: scale(0.98); }
+
+    .cycle-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 10px 0 4px; }
+    .cycle-step {
+      padding: 6px 2px; border-radius: 8px; text-align: center;
+      background: rgba(10, 15, 28, 0.85); border: 1px solid var(--border-subtle);
+      font-size: 11px; font-weight: 800; color: var(--text-muted); cursor: pointer;
+    }
+    .cycle-step.active {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff; border-color: var(--accent);
+    }
+
+    .advice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    .advice-item {
+      background: rgba(10, 15, 28, 0.72); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 10px 12px;
+    }
+
+    /* 九宮格 */
+    .line-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      margin: 0 5px 6px 0;
+    }
+    .line-pill.active { background: linear-gradient(135deg, var(--accent-dark), var(--accent)); color: #fff; }
+    .line-pill.inactive { background: rgba(148, 163, 184, 0.1); color: var(--text-muted); border: 1px dashed var(--border-strong); }
+
+    /* 姓名筆劃微調 */
+    .char-stroke-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .char-stroke-box {
+      background: rgba(10, 15, 28, 0.85); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 8px 10px; text-align: center; min-width: 78px;
+    }
+    .stroke-ctrl { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 5px; }
+    .stroke-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+
+    /* ============================================================
+       8. 圖鑑、配對與名單樣式
+       ============================================================ */
+    .ency-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+    .ency-btn {
+      padding: 9px 5px; border-radius: 13px; border: 1px solid var(--border-subtle);
+      background: var(--bg-card); color: var(--text-sub);
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    }
+    .ency-btn.active { color: #fff; }
+
+    .rel-type-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .rel-type-btn {
+      padding: 9px 4px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: rgba(10, 15, 28, 0.85); color: var(--text-sub);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .rel-type-btn.active {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      border-color: var(--accent); color: #fff;
+    }
+
+    .score-ring {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), rgba(148, 163, 184, 0.16) 0);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 60px; height: 60px; border-radius: 50%; background: var(--bg-card);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    .cross-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    .cross-table th, .cross-table td {
+      padding: 8px 6px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top;
+    }
+    .cross-table th { color: var(--text-muted); font-weight: 700; font-size: 11px; }
+
+    /* 名單 */
+    .roster-toolbar { display: grid; grid-template-columns: 1.3fr 1fr; gap: 7px; margin-bottom: 9px; }
+    .roster-item {
+      background: var(--bg-card-glass); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 12px; margin-bottom: 9px;
+    }
+
+    /* ============================================================
+       9. 底部四分頁導覽列、Bottom Sheet、Toast
+       ============================================================ */
+    .app-tabbar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 25;
+      padding: 5px 8px calc(7px + var(--safe-bottom));
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .tab-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 48px; border: none; background: transparent; color: #94a3b8;
+      font-size: 11px; font-weight: 700; border-radius: 13px; cursor: pointer; position: relative;
+    }
+    .tab-item .tab-ico { font-size: 18px; line-height: 1.1; }
+    .tab-item.active { color: var(--accent); background: rgba(255, 255, 255, 0.06); }
+    .tab-badge {
+      position: absolute; top: 3px; right: 16%; min-width: 17px; height: 17px; padding: 0 5px;
+      border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .tab-badge.hidden { display: none; }
+
+    .sheet-backdrop {
+      position: absolute; inset: 0; z-index: 50;
+      background: rgba(2, 6, 16, 0.76); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-panel {
+      width: 100%; max-height: 90%;
+      background: #0f172a; border-top-left-radius: 24px; border-top-right-radius: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      display: flex; flex-direction: column; overflow: hidden;
+      padding-bottom: var(--safe-bottom); animation: sheetUp 0.22s ease;
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-header {
+      padding: 12px 15px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;
+    }
+    .sheet-close {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 14px; cursor: pointer;
+    }
+    .sheet-body { padding: 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     .toast {
-      position: absolute;
-      left: 50%;
-      bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px);
-      transform: translateX(-50%) translateY(16px);
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.96);
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      position: absolute; left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 12px);
+      transform: translateX(-50%) translateY(16px); z-index: 60;
+      background: rgba(15, 23, 42, 0.96); color: #fff; border: 1px solid var(--accent);
+      padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       10. 列印 / 存成 PDF 專屬淺色省墨排版
+       ============================================================ */
+    #printReport { display: none; }
+    @media print {
+      html, body { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
+      .app-viewport { display: none !important; }
+      #printReport {
+        display: block !important; padding: 16px; color: #111;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      }
+      #printReport h1 { font-size: 20px; margin-bottom: 6px; border-bottom: 2px solid #222; padding-bottom: 6px; }
+      #printReport h2 { font-size: 15px; margin: 14px 0 6px; color: #111; border-left: 4px solid #333; padding-left: 8px; }
+      #printReport .pr-box { border: 1px solid #ccc; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; page-break-inside: avoid; }
+      #printReport p, #printReport li { font-size: 12.5px; line-height: 1.6; color: #222; }
     }
   </style>
 </head>
@@ -986,22 +543,19 @@
       <header class="app-topbar">
         <div class="brand-group">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 10.5L12 3l9 7.5" />
-              <path d="M5 9.5V20h14V9.5" />
-              <path d="M12 10v10" />
-              <path d="M5 15h14" />
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M12 10v10" /><path d="M5 15h14" />
             </svg>
           </div>
           <div>
             <div class="brand-title">全息生命數字 App</div>
-            <div class="brand-sub">林俊安課程完整詳解版・離線專用</div>
+            <div class="brand-sub">林俊安課程完整進階版</div>
           </div>
         </div>
-        <button type="button" class="btn-install" id="btnOpenInstall">
-          <span>📲</span>
-          <span>存到桌面</span>
-        </button>
+        <div class="topbar-actions">
+          <button type="button" class="btn-top" id="btnOpenShare">📸 圖卡/列印</button>
+          <button type="button" class="btn-top" id="btnOpenInstall">📲 安裝</button>
+        </div>
       </header>
 
       <!-- ==================== 主內容捲動區 ==================== -->
@@ -1009,6 +563,7 @@
 
         <!-- ========== 分頁 1：🏠 計算 ========== -->
         <section class="page-section active" id="page-calc">
+          <!-- 共用西元出生年月日輸入卡 -->
           <div class="card">
             <div class="card-header">
               <div class="card-title"><span class="title-bar"></span><span>西元出生年月日</span></div>
@@ -1034,37 +589,101 @@
             </div>
           </div>
 
-          <!-- SVG 房子全息圖 -->
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title"><span class="title-bar"></span><span>全息能量房子圖</span></div>
-              <span id="svgDateLabel" style="font-size:12px;font-weight:700;color:var(--text-muted);">1992/05/21</span>
-            </div>
-            <div class="svg-stage">
-              <svg id="hologramSvg" viewBox="0 0 560 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全息圖生命數字房子圖"></svg>
-            </div>
-            <button type="button" class="steps-toggle-btn" id="btnToggleSteps">
-              <span>展開逐步計算明細</span>
-              <span id="stepsArrow">▼</span>
-            </button>
-            <div class="steps-panel" id="stepsPanel"></div>
+          <!-- 計算頁 4 大子分頁膠囊 -->
+          <div class="pill-tabs" role="tablist">
+            <button type="button" class="pill-tab active" data-sub="holo">全息圖</button>
+            <button type="button" class="pill-tab" data-sub="fortune">流年運勢</button>
+            <button type="button" class="pill-tab" data-sub="grid">九宮格</button>
+            <button type="button" class="pill-tab" data-sub="name">姓名數</button>
           </div>
 
-          <!-- 一鍵切換檢視「主性格 (G)」或「入口碼 (A)」 -->
-          <div class="mode-switch">
-            <button type="button" class="mode-btn active" id="btnModeMain" onclick="setCalcViewMode('main')">主性格詳解</button>
-            <button type="button" class="mode-btn" id="btnModeEntry" onclick="setCalcViewMode('entry')">入口碼詳解</button>
+          <!-- 子分頁 1-1：全息圖 -->
+          <div class="calc-subpane active" id="sub-holo">
+            <div id="masterNumberBanner"></div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span class="title-bar"></span><span>互動式全息能量房子圖</span></div>
+                <span id="svgDateLabel" style="font-size:11.5px;font-weight:700;color:var(--text-muted);">1992/05/21</span>
+              </div>
+              <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">💡 點擊房子圖上的任一數字節點，可立即查看該位置的深度解讀</p>
+              <div class="svg-stage">
+                <svg id="hologramSvg" viewBox="0 0 560 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全息圖生命數字房子圖"></svg>
+              </div>
+            </div>
+
+            <!-- 全息圖各位置逐層解析 -->
+            <div class="card" id="positionSection">
+              <div class="card-header">
+                <div class="card-title"><span class="title-bar"></span><span>全息圖各位置逐層解析</span></div>
+              </div>
+              <div class="pos-tabs" id="posTabs"></div>
+              <div class="pos-detail-box" id="posDetailBox"></div>
+            </div>
+
+            <!-- 主性格完整課程詳解卡 -->
+            <div id="mainCharCardWrap"></div>
           </div>
 
-          <!-- 完整課程詳解卡片 -->
-          <div id="calcDetailContainer"></div>
+          <!-- 子分頁 1-2：流年運勢 -->
+          <div class="calc-subpane" id="sub-fortune">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span class="title-bar"></span><span>自訂查詢目標日期</span></div>
+                <button type="button" class="btn-ghost" id="btnTodayFortune">回到今日</button>
+              </div>
+              <div class="date-grid" style="margin-bottom:0;">
+                <div>
+                  <label class="field-label" for="fYear">目標年</label>
+                  <select id="fYear" class="input-control"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="fMonth">目標月</label>
+                  <select id="fMonth" class="input-control"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="fDay">目標日</label>
+                  <select id="fDay" class="input-control"></select>
+                </div>
+              </div>
+            </div>
+            <div id="fortuneContent"></div>
+          </div>
+
+          <!-- 子分頁 1-3：九宮格 -->
+          <div class="calc-subpane" id="sub-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span class="title-bar"></span><span>生日九宮格與連線視覺圖</span></div>
+                <span id="gridDigitsLabel" style="font-size:11.5px;font-weight:700;color:var(--text-muted);"></span>
+              </div>
+              <div class="svg-stage" style="padding:10px;">
+                <svg id="gridSvg" viewBox="0 0 330 330" style="max-width:300px;" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+            </div>
+            <div id="gridAnalysisContent"></div>
+          </div>
+
+          <!-- 子分頁 1-4：姓名數 -->
+          <div class="calc-subpane" id="sub-name">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span class="title-bar"></span><span>姓名生命數字計算</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+                <button type="button" class="rel-type-btn active" id="btnNameEn" onclick="setNameMode('en')">🔤 英文姓名（畢達哥拉斯）</button>
+                <button type="button" class="rel-type-btn" id="btnNameZh" onclick="setNameMode('zh')">✍️ 中文姓名（筆劃校準）</button>
+              </div>
+              <div id="nameInputArea"></div>
+            </div>
+            <div id="nameResultArea"></div>
+          </div>
         </section>
 
         <!-- ========== 分頁 2：📚 圖鑑 ========== -->
         <section class="page-section" id="page-encyclopedia">
-          <div class="card" style="padding:13px 15px;">
-            <div class="card-title" style="margin-bottom:4px;"><span class="title-bar"></span><span>1～9 號人完整課程圖鑑</span></div>
-            <p style="font-size:12px;color:var(--text-muted);">點擊任意號碼立即切換閱讀完整課程內容</p>
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-title" style="margin-bottom:3px;"><span class="title-bar"></span><span>1～9 號人完整課程圖鑑</span></div>
+            <p style="font-size:11.5px;color:var(--text-muted);">點擊任意號碼立即切換完整課程解析與三軸光譜</p>
           </div>
           <div class="ency-nav" id="encyNav"></div>
           <div id="encyDetailContainer"></div>
@@ -1074,22 +693,44 @@
         <section class="page-section" id="page-pair">
           <div class="card">
             <div class="card-header">
-              <div class="card-title"><span class="title-bar"></span><span>雙人關係速查與光譜對比</span></div>
+              <div class="card-title"><span class="title-bar"></span><span>雙人全息圖深度配對</span></div>
+            </div>
+            <!-- 關係類型 -->
+            <div class="rel-type-bar" id="relTypeBar">
+              <button type="button" class="rel-type-btn active" data-rel="love">❤️ 感情</button>
+              <button type="button" class="rel-type-btn" data-rel="work">💼 事業</button>
+              <button type="button" class="rel-type-btn" data-rel="family">👨‍👩‍👧 親子</button>
+              <button type="button" class="rel-type-btn" data-rel="friend">🤝 朋友</button>
             </div>
 
-            <div class="pair-select-grid">
-              <div>
-                <label class="field-label" for="pairA">對象 A（號碼）</label>
-                <select id="pairA" class="input-control"></select>
+            <!-- 對象 A / B 生日輸入 -->
+            <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+              <div style="background:rgba(10,15,28,0.65);border:1px solid var(--border-subtle);border-radius:14px;padding:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:12px;font-weight:800;color:#fff;">對象 A 生日</span>
+                  <span id="pairABadge" style="font-size:11px;font-weight:800;color:var(--accent);"></span>
+                </div>
+                <div class="date-grid" style="margin-bottom:0;">
+                  <select id="pairAYear" class="input-control" style="height:36px;font-size:13px;"></select>
+                  <select id="pairAMonth" class="input-control" style="height:36px;font-size:13px;"></select>
+                  <select id="pairADay" class="input-control" style="height:36px;font-size:13px;"></select>
+                </div>
               </div>
-              <div class="pair-vs">VS</div>
-              <div>
-                <label class="field-label" for="pairB">對象 B（號碼）</label>
-                <select id="pairB" class="input-control"></select>
+
+              <div style="background:rgba(10,15,28,0.65);border:1px solid var(--border-subtle);border-radius:14px;padding:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:12px;font-weight:800;color:#fff;">對象 B 生日</span>
+                  <span id="pairBBadge" style="font-size:11px;font-weight:800;color:#38bdf8;"></span>
+                </div>
+                <div class="date-grid" style="margin-bottom:0;">
+                  <select id="pairBYear" class="input-control" style="height:36px;font-size:13px;"></select>
+                  <select id="pairBMonth" class="input-control" style="height:36px;font-size:13px;"></select>
+                  <select id="pairBDay" class="input-control" style="height:36px;font-size:13px;"></select>
+                </div>
               </div>
             </div>
 
-            <div id="pairRosterWrap" style="margin-top:8px;"></div>
+            <div id="pairRosterShortcuts" style="margin-top:10px;"></div>
           </div>
 
           <div id="pairResultContainer"></div>
@@ -1097,34 +738,39 @@
 
         <!-- ========== 分頁 4：📋 名單 ========== -->
         <section class="page-section" id="page-roster">
-          <input id="rosterSearch" type="search" class="input-control input-text" placeholder="搜尋姓名、生日或幾號人..." />
-          <div class="backup-row">
-            <button type="button" class="btn-secondary" id="btnExportJson">📤 匯出 JSON 備份</button>
-            <button type="button" class="btn-secondary" id="btnImportJson">📥 匯入 JSON 備份</button>
-            <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+          <div class="card">
+            <div class="roster-toolbar">
+              <input id="rosterSearch" type="search" class="input-control input-text" placeholder="搜尋姓名/生日/幾號人..." />
+              <select id="rosterSort" class="input-control" style="font-size:12.5px;">
+                <option value="newest">最新加入</option>
+                <option value="name">姓名 A–Z</option>
+                <option value="main">主性格 1→9</option>
+                <option value="year">出生年份</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <button type="button" class="btn-secondary" id="btnOpenExport">📤 匯出備份</button>
+              <button type="button" class="btn-secondary" id="btnOpenImport">📥 匯入備份</button>
+            </div>
           </div>
           <div id="rosterList"></div>
         </section>
 
       </main>
 
-      <!-- ==================== 底部固定四分頁導覽列 ==================== -->
+      <!-- ==================== 底部固定 4 大分頁導覽列 ==================== -->
       <nav class="app-tabbar" aria-label="主導覽">
         <button type="button" class="tab-item active" data-page="calc">
-          <span class="tab-ico">🏠</span>
-          <span>計算</span>
+          <span class="tab-ico">🏠</span><span>計算</span>
         </button>
         <button type="button" class="tab-item" data-page="encyclopedia">
-          <span class="tab-ico">📚</span>
-          <span>圖鑑</span>
+          <span class="tab-ico">📚</span><span>圖鑑</span>
         </button>
         <button type="button" class="tab-item" data-page="pair">
-          <span class="tab-ico">⚡</span>
-          <span>配對</span>
+          <span class="tab-ico">⚡</span><span>配對</span>
         </button>
         <button type="button" class="tab-item" data-page="roster">
-          <span class="tab-ico">📋</span>
-          <span>名單</span>
+          <span class="tab-ico">📋</span><span>名單</span>
           <span class="tab-badge hidden" id="rosterBadge">0</span>
         </button>
       </nav>
@@ -1133,7 +779,7 @@
       <div class="sheet-backdrop" id="bottomSheet" role="dialog" aria-modal="true">
         <div class="sheet-panel">
           <div class="sheet-header">
-            <div style="font-size:15px;font-weight:800;color:#fff;" id="sheetTitle">詳細資料</div>
+            <div style="font-size:14.5px;font-weight:800;color:#fff;" id="sheetTitle">詳細資訊</div>
             <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="關閉">✕</button>
           </div>
           <div class="sheet-body" id="sheetBody"></div>
@@ -1146,22 +792,25 @@
     </div>
   </div>
 
+  <!-- 專屬列印 / PDF 報表區（僅列印時顯示） -->
+  <div id="printReport"></div>
+
   <script>
     /**
      * ============================================================
-     * 1. 動態注入 PWA Manifest（支援手機加到主畫面）
+     * 1. PWA Manifest 動態注入
      * ============================================================
      */
     (function injectManifest() {
       try {
         const iconUrl = document.getElementById('appIconLink').href;
         const manifest = {
-          name: '全息圖生命數字 App（林俊安課程完整詳解版）',
+          name: '全息圖生命數字 App（林俊安課程完整進階版）',
           short_name: '全息生命數字',
           start_url: '.',
           display: 'standalone',
-          background_color: '#090d16',
-          theme_color: '#090d16',
+          background_color: '#0b0f19',
+          theme_color: '#0b0f19',
           icons: [{ src: iconUrl, sizes: '128x128', type: 'image/svg+xml', purpose: 'any maskable' }]
         };
         const link = document.createElement('link');
@@ -1173,18 +822,13 @@
 
     /**
      * ============================================================
-     * 2. 林俊安生命數字 1～9 號人完整課程資料庫（逐字完整收錄）
+     * 2. 核心資料庫：1～9 號人完整課程資料（已修正 2 號人光譜為他人導向 80%）
      * ============================================================
      */
     const COURSE_DATA = {
       1: {
-        num: 1,
-        title: '創新與領導的力量',
-        item: '白板筆',
-        icon: '🖊️',
-        accent: '#14b8a6',
-        dark: '#0f766e',
-        glow: 'rgba(20, 184, 166, 0.28)',
+        num: 1, title: '創新與領導的力量', item: '白板筆', icon: '🖊️',
+        accent: '#14b8a6', dark: '#0f766e', glow: 'rgba(20, 184, 166, 0.26)',
         quote: '每次寫下一個點子，都是開啟世界新篇章的可能性！',
         tags: ['#創意', '#領導力', '#決斷力', '#冒險精神', '#執行力'],
         spectrum: [
@@ -1193,75 +837,36 @@
           { left: '自我導向', right: '他人導向', dom: 'left', pct: 80, leftPct: 80, label: '自我導向 80%（他人導向20%）' }
         ],
         aiSummary: '1號人具備敏銳的前瞻思維與無畏的領導力，能果斷決策並以高效執行力將創意化為現實。',
-        overview: '擁有強大的創新能力和無畏的領導力，他們總是能夠快速抓住未來的機會，並付諸實行。他們的決策果斷，對任何挑戰都充滿冒險精神，總是以高效執行的方式達成目標。',
-        traitPoints: [
-          '擅長發掘新點子，對未來有強烈前瞻性',
-          '決策果斷，快速制定行動計畫並推動執行',
-          '喜歡挑戰，追求個人價值實現'
-        ],
-        traitDeep: [
-          '1號人天生具有創意，總能發掘新點子並付諸實踐。他們對未來有強烈的前瞻性，能夠看到他人難以察覺的機會。他們的決策果斷且迅速，無論是在面對問題還是抓住機會時，1號人總是能夠迅速做出反應，並帶領他人共同邁向成功。對於挑戰和冒險，他們始終充滿熱情，願意為了自我價值的實現而全力以赴。',
-          '1號人也具有強烈的執行力，能夠將創意轉化為具體的行動計畫，並推動團隊朝著既定目標前進。他們不僅具備領導他人、指引方向的能力，還能夠讓自己的想法與實踐無縫結合，快速實現。'
-        ],
-        careerPoints: [
-          '創業家、創意總監等需要創造力的職位',
-          '領導職位，如產品開發主管、專案管理者',
-          '文化藝術相關職業，如設計師或策展人'
-        ],
-        careerDeep: [
-          '1號人適合的職業大多數需要強烈的創造力和領導力。他們是天生的創業家，能夠創建新事業並將其引領至成功。創意總監、產品開發主管等職位也非常適合1號人，因為他們擅長在快速變化的環境中做出決策，並帶領團隊解決複雜問題。',
-          '此外，1號人在藝術、設計、文化創意等領域也能夠大放異彩，無論是作為設計師、策展人，還是文化產業的領導者，他們的創新力和執行力都能使他們在這些領域中脫穎而出。',
-          '總之，1號人是那些不僅能夠看到未來機會，還能夠迅速行動，將創意轉化為現實的領袖。他們在任何需要創新、冒險和領導的領域中，都能發揮出色的天賦。'
-        ],
-        complement: [2, 4, 6],
-        compatible: [3, 5, 8]
+        overview: '擁有強大的創新能力和無畏的領導力，總是能夠快速抓住未來的機會並付諸實行。決策果斷，對任何挑戰充滿冒險精神，總是以高效執行的方式達成目標。',
+        traitPoints: ['擅長發掘新點子，對未來有強烈前瞻性', '決策果斷，快速制定行動計畫並推動執行', '喜歡挑戰，追求個人價值實現'],
+        traitDeep: '天生具有創意，能看到他人難以察覺的機會；面對問題或抓住機會時能迅速反應並帶領團隊邁向成功。強烈執行力讓想法與實踐無縫結合，願意為自我價值全力以赴。',
+        careerPoints: ['創業家、創意總監等需要創造力的職位', '產品開發主管、專案管理者等領導職位', '文化藝術相關職業，如設計師或策展人'],
+        careerDeep: '適合需要強烈創造力與領導力的領域，擅長在快速變化的環境中做出決策並帶領團隊解決複雜問題。',
+        complement: [2, 4, 6], compatible: [3, 5, 8],
+        posHint: '開創、獨立、果斷與主導能量'
       },
       2: {
-        num: 2,
-        title: '合作與情感洞察',
-        item: '便利貼',
-        icon: '🗒️',
-        accent: '#a855f7',
-        dark: '#6d28d9',
-        glow: 'rgba(168, 85, 247, 0.28)',
+        num: 2, title: '合作與情感洞察', item: '便利貼', icon: '🗒️',
+        accent: '#a855f7', dark: '#6d28d9', glow: 'rgba(168, 85, 247, 0.28)',
         quote: '黏到哪裡都能溝通到位，你的事就是我的事！',
         tags: ['#合作', '#溝通', '#包容', '#情感洞察', '#協調力'],
         spectrum: [
           { left: '理性', right: '感性', dom: 'right', pct: 70, leftPct: 30, label: '感性 70%（理性30%）' },
           { left: '效率', right: '隨性', dom: 'right', pct: 60, leftPct: 40, label: '隨性 60%（效率40%）' },
-          { left: '自我導向', right: '他人導向', dom: 'left', pct: 80, leftPct: 80, label: '自我導向 80%（他人導向20%）' }
+          { left: '自我導向', right: '他人導向', dom: 'right', pct: 80, leftPct: 20, label: '他人導向 80%（自我導向20%）' }
         ],
         aiSummary: '2號人具備高度情感敏感度與卓越合作精神，善於洞察他人需求並化解衝突，是促進團隊和諧的關鍵橋樑。',
-        overview: '2號人天生具有高度的情感敏感度和卓越的合作精神。他們擅長在團隊中扮演橋樑角色，能夠迅速理解他人需求並促進良好的合作關係。2號人能夠察言觀色，對他人的情緒變化十分敏感，總能在適當的時候提供支持，促進和諧氛圍。',
-        traitPoints: [
-          '擅長交流，扮演團隊中橋樑角色',
-          '情感洞察力強，善於察言觀色',
-          '喜歡促進和諧，樂於支持他人'
-        ],
-        traitDeep: [
-          '2號人具有非常強的情感洞察力，能夠快速理解和感知他人的情緒與需求。他們對人際關係有極高的敏銳度，能夠在他人還未表達時就察覺到潛在的問題或需求。這使得2號人在團隊中總是能夠建立起信任和支持，促進彼此之間的協調合作。',
-          '2號人擅長在多方之間調解並達成和解，他們的協調力非常強，能夠在困難情境下化解衝突，並讓團隊維持和諧的工作氛圍。他們樂於支持他人，並且能夠從他人的角度出發，提供實際的幫助和解決方案。'
-        ],
-        careerPoints: [
-          '客服、心理諮詢師等對人際問題敏感的職位',
-          '行政幕僚，整合團隊資源',
-          '談判專家，運用溝通技巧解決問題'
-        ],
-        careerDeep: [
-          '2號人非常適合從事需要高度情感敏感性和良好溝通能力的職業，如心理諮詢師、客服代表、談判專家等。這些職位都需要強大的情感洞察力和協調能力，2號人在這些領域中能夠大展身手。',
-          '此外，2號人也能夠在行政和幕僚等角色中發揮其協作和資源整合的優勢。他們善於協助團隊達成目標，並在日常工作中發揮穩定的支持作用。2號人還能在教育、醫療和非營利組織中找到適合自己的發展方向，幫助他人並推動社會福祉。'
-        ],
-        complement: [1, 3, 5],
-        compatible: [4, 6, 7]
+        overview: '天生具有高度的情感敏感度和卓越的合作精神，擅長在團隊中扮演橋樑角色。能夠察言觀色，對他人的情緒變化十分敏感，總能在適當時候提供支持，促進和諧氛圍。',
+        traitPoints: ['擅長交流，扮演團隊中橋樑角色', '情感洞察力強，善於察言觀色', '喜歡促進和諧，樂於配合與支持他人'],
+        traitDeep: '對人際關係有極高敏銳度，能在他人未表達時就察覺潛在需求；擅長在多方之間調解達成和解，從他人角度出發提供實際幫助，是團隊最溫柔穩定的潤滑劑。',
+        careerPoints: ['客服、心理諮詢師等對人際敏感的職位', '行政幕僚，整合團隊資源', '談判專家、教育、醫療與非營利組織'],
+        careerDeep: '適合需要高度情感敏感性與良好溝通協調能力的職業，在幕僚與支持角色中能發揮強大資源整合優勢。',
+        complement: [1, 3, 5], compatible: [4, 6, 7],
+        posHint: '協調、敏銳、同理與合作能量'
       },
       3: {
-        num: 3,
-        title: '表達與行動力',
-        item: '簡報筆',
-        icon: '🎤',
-        accent: '#84cc16',
-        dark: '#4d7c0f',
-        glow: 'rgba(132, 204, 22, 0.25)',
+        num: 3, title: '表達與行動力', item: '簡報筆', icon: '🎤',
+        accent: '#84cc16', dark: '#4d7c0f', glow: 'rgba(132, 204, 22, 0.25)',
         quote: '話音剛落你已經在那邊了！該你秀的時間點絕不放過',
         tags: ['#執行力', '#表達力', '#創意', '#結果導向', '#行動力'],
         spectrum: [
@@ -1270,35 +875,17 @@
           { left: '自我導向', right: '他人導向', dom: 'right', pct: 65, leftPct: 35, label: '他人導向 65%（自我導向35%）' }
         ],
         aiSummary: '3號人具備優異的表達與行動力，能迅速將想法付諸實行並追求明確成果，善於帶動團隊熱情以達成目標。',
-        overview: '3號人擁有出色的表達能力和強大的行動力。他們在任何場合都能夠清晰而有力地表達自己的觀點，並能迅速將想法付諸實行。這些人自信且充滿活力，總能在團隊中引起熱情並帶動氣氛。他們熱衷於達成目標，並以快速行動和明確結果為驅動力。',
-        traitPoints: [
-          '想到就做，重視快速行動和成果',
-          '表達能力出色，善於用言語影響他人',
-          '自信外向，激發周圍熱情'
-        ],
-        traitDeep: [
-          '3號人是一個極具行動力和自信的人，他們總是能夠在短時間內將想法具體化並付諸實踐。他們擅長表達，無論是在公共演講還是日常交流中，總能以生動而有力的方式呈現自己的觀點，並迅速吸引他人關注。這種表達能力讓他們在職場中往往能夠成為焦點，激發團隊的熱情和創造力。',
-          '3號人對結果有著極高的要求，無論是工作還是生活，他們都力求達成具體的成果。他們偏愛快速行動，並對挑戰充滿熱情。3號人的積極性和熱情能夠在團隊中創造出富有活力的氛圍，並推動整個團隊向著目標邁進。'
-        ],
-        careerPoints: [
-          '銷售、公關人員，展現說服與執行力',
-          '媒體或演說家，傳播理念與影響力',
-          '教師或培訓師，傳遞熱情與知識'
-        ],
-        careerDeep: [
-          '3號人非常適合從事需要表達能力和執行力的職業，如銷售、公關、媒體人員等。他們能夠迅速抓住商機，並能夠在與他人交流中展現說服力。此外，3號人也能夠在演講、教師或培訓等職位中發揮自己的優勢，將知識與熱情傳遞給他人。'
-        ],
-        complement: [2, 4, 7],
-        compatible: [1, 5, 9]
+        overview: '擁有出色的表達能力和強大的行動力，自信且充滿活力，總能在團隊中引起熱情並帶動氣氛。熱衷於達成目標，並以快速行動和明確結果為驅動力。',
+        traitPoints: ['想到就做，重視快速行動和成果', '表達能力出色，善於用言語影響他人', '自信外向，激發周圍熱情'],
+        traitDeep: '習慣在短時間內將想法具體化並付諸實踐，無論演講或日常交流都能生動呈現觀點並成為焦點；對結果要求極高，積極熱情能推動團隊向目標邁進。',
+        careerPoints: ['銷售、公關人員，展現說服與執行力', '媒體或演說家，傳播理念與影響力', '教師或培訓師，傳遞熱情與知識'],
+        careerDeep: '適合需要表達魅力與快速執行力的職位，能迅速抓住商機並在交流中展現高度說服力。',
+        complement: [2, 4, 7], compatible: [1, 5, 9],
+        posHint: '表達、活力、快速行動與展現能量'
       },
       4: {
-        num: 4,
-        title: '穩定與規劃',
-        item: '資料夾',
-        icon: '🗂️',
-        accent: '#3b82f6',
-        dark: '#1d4ed8',
-        glow: 'rgba(59, 130, 246, 0.28)',
+        num: 4, title: '穩定與規劃', item: '資料夾', icon: '🗂️',
+        accent: '#3b82f6', dark: '#1d4ed8', glow: 'rgba(59, 130, 246, 0.28)',
         quote: '一切都在掌控之中，立正、稍息、整整齊齊！',
         tags: ['#穩定', '#規劃', '#可靠', '#安全感', '#責任感'],
         spectrum: [
@@ -1307,35 +894,17 @@
           { left: '自我導向', right: '他人導向', dom: 'right', pct: 60, leftPct: 40, label: '他人導向 60%（自我導向40%）' }
         ],
         aiSummary: '4號人具備高度細節敏感度與組織規劃天賦，能以謹慎踏實的步調在穩定環境中維持秩序並實現目標。',
-        overview: '4號人擅長組織和規劃，對細節有著高度的敏感性。他們能夠創建有序、穩定的工作環境，並將每一項工作細節都精心安排到位。4號人崇尚穩定和可靠，總是將工作的每一個環節都做到無懈可擊。他們喜歡計畫，並且堅持穩步實現目標。',
-        traitPoints: [
-          '做事有計畫且一絲不苟，注重細節',
-          '穩重踏實，為團隊帶來安全感',
-          '喜歡穩定環境發揮長處'
-        ],
-        traitDeep: [
-          '4號人擅長在複雜的情況下維持秩序，並將所有細節都處理得井井有條。他們非常注重工作中的每一個小細節，並確保每一項工作都能按計畫順利進行。4號人的工作方式非常謹慎且踏實，這使得他們在專案管理、會計、工程等領域中表現尤為出色。',
-          '4號人也非常喜歡有計畫的生活，他們通常會在生活和工作中設立明確的目標，並穩步實現。他們在團隊中能夠扮演穩定器的角色，保證工作的質量和效率不受外界影響。'
-        ],
-        careerPoints: [
-          '專案經理、會計等注重條理的職位',
-          '工程師、律師等規範化工作者',
-          '資料分析師，為決策提供數據支持'
-        ],
-        careerDeep: [
-          '4號人適合從事需要計畫和細節把控的工作，如專案經理、會計、律師等。他們也能在資料分析、品質控制等職位中發揮特長，確保每一個細節都能完美執行。4號人通常不喜歡快速變動的環境，適合在穩定的行業中發揮長處。'
-        ],
-        complement: [3, 5, 8],
-        compatible: [2, 6, 8]
+        overview: '擅長組織和規劃，對細節有著高度敏感性，能建立有序、穩定的工作環境。崇尚穩定與可靠，喜歡計畫並且堅持穩步實現目標。',
+        traitPoints: ['做事有計畫且一絲不苟，注重細節', '穩重踏實，為團隊帶來安全感', '喜歡穩定環境發揮長處'],
+        traitDeep: '擅長在複雜情況下維持秩序，將細節處理得井井有條；工作方式謹慎踏實，在團隊中扮演穩定器，保證品質與效率不受外界變動影響。',
+        careerPoints: ['專案經理、會計等注重條理的職位', '工程師、律師等規範化工作者', '資料分析師、品質控制'],
+        careerDeep: '適合需要精細計畫與細節把控的穩定行業，能確保每一個環節都按高標準落實。',
+        complement: [3, 5, 8], compatible: [2, 6, 8],
+        posHint: '秩序、務實、結構與安全感能量'
       },
       5: {
-        num: 5,
-        title: '目標與探索精神',
-        item: '行動電源',
-        icon: '🔋',
-        accent: '#f59e0b',
-        dark: '#b45309',
-        glow: 'rgba(245, 158, 11, 0.27)',
+        num: 5, title: '目標與探索精神', item: '行動電源', icon: '🔋',
+        accent: '#f59e0b', dark: '#b45309', glow: 'rgba(245, 158, 11, 0.27)',
         quote: '隨時滿電隨時衝！比天才還會衝衝衝',
         tags: ['#自主', '#靈活', '#成長', '#冒險精神', '#目標感'],
         spectrum: [
@@ -1344,36 +913,17 @@
           { left: '自我導向', right: '他人導向', dom: 'left', pct: 90, leftPct: 90, label: '自我導向 90%（他人導向10%）' }
         ],
         aiSummary: '5號人具備強烈目標感與探索精神，擅長在變動中提出創新解方並追求自我成長。',
-        overview: '5號人擁有強烈的目標感和不斷追求成長的動力。他們對人生充滿好奇，並不滿足於現狀，總是尋求新的挑戰和機會。這些人具有極高的自主性，喜歡自由的工作方式，並善於應對變化。他們擅長發現問題並迅速找到創新解決方案，且總是以結果為導向，對目標的達成充滿熱情。',
-        traitPoints: [
-          '人生目標明確，擅長設定並實現目標',
-          '熱愛自由，探索新事物和挑戰',
-          '富創意，善於應對變化'
-        ],
-        traitDeep: [
-          '5號人擁有清晰的目標感，並且擅長為自己設立具體的計畫來實現這些目標。他們的探索精神強烈，無論是在事業還是生活中，都在不斷尋求挑戰和成長。他們的自主性非常高，喜歡掌握自己的命運，不願被束縛於既有的框架中。',
-          '5號人還擁有極強的適應能力，能夠迅速應對環境和情況的變化，並提出創新的解決方案。他們對新事物的敏感度使得他們總能夠站在時代的前沿，並不斷尋找能帶來成長的機會。這些人喜歡自由的工作方式，並且能夠在變動中保持高效和專注。'
-        ],
-        careerPoints: [
-          '旅遊業或品牌經營者，自由與目標兼具',
-          '組織發展者，激發團隊活力與夢想',
-          '銷售人員，描繪未來的可能性'
-        ],
-        careerDeep: [
-          '5號人適合從事需要創新、靈活性和成長空間的職業。旅遊業、品牌經營者等領域特別適合他們，這些領域要求能夠探索新機會並推動變革的能力。5號人也能夠在組織發展、商業策劃等領域發揮出色，激發團隊的活力並幫助實現長期目標。',
-          '此外，5號人還適合從事銷售、創業等具有挑戰性和自我決策空間的職位。他們能夠從宏觀的角度描繪未來的藍圖，並不斷推動計畫的實現，達成預定的目標。'
-        ],
-        complement: [2, 4, 6],
-        compatible: [2, 3, 9]
+        overview: '擁有強烈的目標感和不斷追求成長的動力，對人生充滿好奇並具有極高自主性。喜歡自由的工作方式，善於應對變化並以結果為導向。',
+        traitPoints: ['人生目標明確，擅長設定並實現目標', '熱愛自由，探索新事物和挑戰', '富創意，善於應對變化'],
+        traitDeep: '不願被束縛於既有框架中，適應力極強且對新事物敏感度高，總能站在時代前沿，在動態變化中保持專注並提出創新解方。',
+        careerPoints: ['旅遊業或品牌經營者，自由與目標兼具', '組織發展者、商業策劃', '銷售人員、創業'],
+        careerDeep: '適合需要創新、靈活性與自主決策空間的職位，能從宏觀角度描繪未來藍圖並推動落地。',
+        complement: [2, 4, 6], compatible: [2, 3, 9],
+        posHint: '自由、探索、彈性與突破能量'
       },
       6: {
-        num: 6,
-        title: '細節與完美主義',
-        item: '放大鏡',
-        icon: '🔍',
-        accent: '#f43f5e',
-        dark: '#9f1239',
-        glow: 'rgba(244, 63, 94, 0.27)',
+        num: 6, title: '細節與完美主義', item: '放大鏡', icon: '🔍',
+        accent: '#f43f5e', dark: '#9f1239', glow: 'rgba(244, 63, 94, 0.27)',
         quote: '你是我的眼，帶我領略細節的變化',
         tags: ['#自律', '#美感', '#解決力', '#價值創造', '#完美主義'],
         spectrum: [
@@ -1382,35 +932,17 @@
           { left: '自我導向', right: '他人導向', dom: 'right', pct: 60, leftPct: 40, label: '他人導向 60%（自我導向40%）' }
         ],
         aiSummary: '6號人具備細節敏感度與追求完美的精神，能冷靜應對高壓並以創新方式精準解決複雜問題。',
-        overview: '6號人具有卓越的解決問題能力，並且對工作中的細節充滿敏感。他們的完美主義精神驅使他們追求無懈可擊的成果，並且在處理每一個小細節時都精益求精。這些人非常自律，能夠在高壓下保持冷靜，並且總是將工作進行到極致。他們喜歡從不同的角度分析問題，並且善於從中找出創新的解決方案。',
-        traitPoints: [
-          '注重價值實現，工作中追求完美',
-          '自律性高，對細節要求嚴謹',
-          '善於從問題中找到創造性的解決方法'
-        ],
-        traitDeep: [
-          '6號人天生擅長解決問題，並且有著強烈的價值觀。他們對工作中的每一個細節都有高度的敏感性，並且追求卓越的成果。6號人對自己的要求極高，並且總是在尋求進步，無論是在專業技能還是個人素質上。',
-          '他們非常自律，能夠在壓力下依然保持高效，並且在工作中持續改進。他們非常注重細節，並且總能夠發現問題背後的深層原因。6號人擅長分析並從問題中找出創造性的解決方案，這使得他們在職場中非常受人尊重。'
-        ],
-        careerPoints: [
-          '設計師、藝術家，注重美感與創意',
-          '品管人員，確保細節無懈可擊',
-          '顧問或諮詢師，提供高效解決方案'
-        ],
-        careerDeep: [
-          '6號人適合從事需要高度自律和完美主義精神的工作。設計師、藝術家、品管專員等職位都非常適合他們，因為這些領域要求對細節有極高的要求。6號人還能夠在顧問、諮詢師等職位中發揮自己的長處，為企業提供高效且創新的解決方案。'
-        ],
-        complement: [3, 5, 9],
-        compatible: [1, 4, 7]
+        overview: '具有卓越的解決問題能力，對工作細節充滿敏感，完美主義精神驅使他們追求無懈可擊的成果。非常自律，能在高壓下保持冷靜並將工作做到極致。',
+        traitPoints: ['注重價值實現，工作中追求完美', '自律性高，對細節要求嚴謹', '善於從問題中找到創造性的解決方法'],
+        traitDeep: '擁有強烈價值觀與高自我要求，持續在專業與個人素質上精進；總能發現問題背後的深層原因並提出具創意的解決方案。',
+        careerPoints: ['設計師、藝術家，注重美感與創意', '品管人員，確保細節無懈可擊', '顧問或諮詢師，提供高效解決方案'],
+        careerDeep: '適合需要高度自律、美感與細節把控的專業領域，能為企業或客戶提供極致精準的價值。',
+        complement: [3, 5, 9], compatible: [1, 4, 7],
+        posHint: '美感、責任、精準與療癒能量'
       },
       7: {
-        num: 7,
-        title: '分析與專業洞察',
-        item: '計算機',
-        icon: '🧮',
-        accent: '#65a30d',
-        dark: '#3f6212',
-        glow: 'rgba(101, 163, 13, 0.27)',
+        num: 7, title: '分析與專業洞察', item: '計算機', icon: '🧮',
+        accent: '#65a30d', dark: '#3f6212', glow: 'rgba(101, 163, 13, 0.26)',
         quote: '可以質疑別人按錯，但不能質疑我算錯！',
         tags: ['#分析力', '#邏輯性', '#專業性', '#深入研究', '#洞察力'],
         spectrum: [
@@ -1419,35 +951,17 @@
           { left: '自我導向', right: '他人導向', dom: 'right', pct: 60, leftPct: 40, label: '他人導向 60%（自我導向40%）' }
         ],
         aiSummary: '7號人具備卓越的邏輯思維與敏銳洞察力，能深入事物本質並在專業領域中發揮關鍵價值。',
-        overview: '7號人天生具備強大的分析能力和邏輯思維。他們善於深入研究並挖掘事物背後的本質，對細節有極高的敏感度。這些人擅長系統性地思考問題，並能夠在複雜的情況中找出規律和解決方案。他們的洞察力和專業性使得他們能夠在專業領域中不斷深入，並取得卓越的成就。',
-        traitPoints: [
-          '擅長分析，能看清事物本質',
-          '有邏輯，善於深入研究與學習',
-          '廣結善緣，擅長分享專業見解'
-        ],
-        traitDeep: [
-          '7號人具有極強的邏輯性和分析能力，他們在面對問題時總能從多個角度進行剖析，找到最合適的解決方案。他們對事物的本質有深刻的理解，並能夠在繁雜的數據或信息中看出關鍵線索。7號人善於學習和研究，總是能夠在專業領域中取得顯著的成就。',
-          '他們的專業性使得他們在團隊中往往扮演著智囊的角色，為團隊提供理性且深刻的見解。7號人也非常擅長溝通自己的專業觀點，並能夠將複雜的問題簡化為易於理解的解決方案。'
-        ],
-        careerPoints: [
-          '研究員、數據科學家，專注解決問題',
-          '學者或科學家，深入專業領域',
-          '資訊工程師，運用邏輯提升效率'
-        ],
-        careerDeep: [
-          '7號人適合從事需要深入研究和專業分析的職業，如研究員、數據科學家、學者等。這些職位要求能夠專注於問題的本質，並提出具有創見的解決方案。7號人也能夠在資訊技術、工程領域發揮出色，通過邏輯和數據提升系統的效率。'
-        ],
-        complement: [1, 3, 5],
-        compatible: [2, 4, 6]
+        overview: '天生具備強大的分析能力和邏輯思維，善於深入研究並挖掘事物背後的本質。擅長系統性思考，能在複雜情況中找出規律與解決方案。',
+        traitPoints: ['擅長分析，能看清事物本質', '有邏輯，善於深入研究與學習', '廣結善緣，擅長分享專業見解'],
+        traitDeep: '能在繁雜數據與資訊中看出關鍵線索；在團隊中扮演智囊角色，提供理性深刻的見解，並將複雜專業觀點化繁為簡。',
+        careerPoints: ['研究員、數據科學家，專注解決問題', '學者或科學家，深入專業領域', '資訊工程師，運用邏輯提升效率'],
+        careerDeep: '適合深度研究、數據分析與技術工程領域，透過邏輯思維與專業洞察建立不可取代的價值。',
+        complement: [1, 3, 5], compatible: [2, 4, 6],
+        posHint: '邏輯、探究、真相與智囊能量'
       },
       8: {
-        num: 8,
-        title: '責任與領導力',
-        item: '咖啡機',
-        icon: '☕',
-        accent: '#d97706',
-        dark: '#92400e',
-        glow: 'rgba(217, 119, 6, 0.28)',
+        num: 8, title: '責任與領導力', item: '咖啡機', icon: '☕',
+        accent: '#d97706', dark: '#92400e', glow: 'rgba(217, 119, 6, 0.28)',
         quote: '沒什麼事是一杯咖啡解決不了的，不行就兩杯！',
         tags: ['#照顧', '#承擔力', '#使命感', '#團隊領導', '#責任心'],
         spectrum: [
@@ -1456,35 +970,17 @@
           { left: '自我導向', right: '他人導向', dom: 'left', pct: 60, leftPct: 60, label: '自我導向 60%（他人導向40%）' }
         ],
         aiSummary: '8號人具備強大責任感與領導力，能果斷決策並勇於承擔重任，帶領團隊克服困難達成目標。',
-        overview: '8號人天生具有強大的責任感和領導能力。他們對自己和他人都有很高的要求，並且願意承擔責任，帶領團隊達成目標。這些人具備出色的決策能力和強烈的使命感，總是在為社會、團隊和他人的福祉而努力。他們不畏挑戰，勇於面對困難，並在壓力下表現得更加堅定和果斷。',
-        traitPoints: [
-          '有使命感，喜歡照顧並幫助他人',
-          '勇於承擔，適合帶領團隊',
-          '熱衷於對社會有貢獻的工作'
-        ],
-        traitDeep: [
-          '8號人擁有極高的承擔力，總是能夠在關鍵時刻站出來，承擔起重大的責任。他們具有非常強的領導能力，能夠有效地帶領團隊向前發展，並在過程中鼓舞他人的士氣。8號人也有著非常強的使命感，總是在尋求對社會和他人有益的工作機會，並通過自己的努力實現價值。',
-          '他們的決策能力非常強，能夠在複雜的情況下做出快速且果斷的選擇，並推動計畫的實施。8號人喜歡挑戰自己，並且總是在困難中展現出無比的勇氣和堅定。'
-        ],
-        careerPoints: [
-          '企業家或團隊領導，帶領團隊成長',
-          '律師或政治工作者，影響社會政策',
-          '慈善相關職位，推動公益事業'
-        ],
-        careerDeep: [
-          '8號人適合從事需要承擔責任、領導團隊和做出決策的職業。企業家、團隊領導、律師、政治工作者等職位都非常適合8號人，他們能夠在這些角色中充分發揮自己的領導力和使命感。8號人也能在慈善領域或社會企業中找到滿足感，通過自己的工作改善社會和人類福祉。'
-        ],
-        complement: [2, 7, 9],
-        compatible: [3, 5, 9]
+        overview: '天生具有強大的責任感和領導能力，重情義且願意承擔重任帶領團隊達成目標。具備出色決策力與強烈使命感，在壓力下表現得更加堅定果斷。',
+        traitPoints: ['有使命感，喜歡照顧並幫助他人', '勇於承擔，適合帶領團隊', '熱衷於對社會有貢獻的工作'],
+        traitDeep: '承擔力極高，總能在關鍵時刻挺身而出並鼓舞士氣；對自己與成果有高標準，在困難中展現無比勇氣與主導力。',
+        careerPoints: ['企業家或團隊領導，帶領團隊成長', '律師或政治工作者，影響社會政策', '慈善相關職位或社會企業'],
+        careerDeep: '適合需要承擔重任、資源整合與果斷決策的領導角色，能透過事業成就回饋團隊與社會。',
+        complement: [2, 7, 9], compatible: [3, 5, 9],
+        posHint: '承擔、資源、權力與顯化能量'
       },
       9: {
-        num: 9,
-        title: '遠見與包容力',
-        item: '電腦支架',
-        icon: '💻',
-        accent: '#10b981',
-        dark: '#047857',
-        glow: 'rgba(16, 185, 129, 0.28)',
+        num: 9, title: '遠見與包容力', item: '電腦支架', icon: '💻',
+        accent: '#10b981', dark: '#047857', glow: 'rgba(16, 185, 129, 0.28)',
         quote: '給我一個支點，我就能讓你看到全世界！',
         tags: ['#外向', '#包容力', '#公關力', '#遠見', '#健談'],
         spectrum: [
@@ -1493,46 +989,160 @@
           { left: '自我導向', right: '他人導向', dom: 'right', pct: 80, leftPct: 20, label: '他人導向 80%（自我導向20%）' }
         ],
         aiSummary: '9號人擁有卓越的包容力與遠見，能兼顧人際同理與宏觀戰略，並致力於追求整體福祉與長期發展。',
-        overview: '9號人具有極強的包容性和遠見。他們對人性充滿理解，能夠接納不同的觀點和價值觀，並將它們融入到自己的世界觀中。這些人通常外向且健談，能夠輕鬆地與他人建立聯繫，並且在人際關係中擁有非凡的吸引力。9號人不僅關心自身的發展，更關心他人和整體的福祉。他們的遠見使得他們能夠在長期規劃和戰略布局中看到更大的圖景。',
-        traitPoints: [
-          '包容性強，認可並支持他人',
-          '外向健談，善於與人建立聯繫',
-          '有遠見，擅長制定長期策略'
-        ],
-        traitDeep: [
-          '9號人有著強烈的包容心，能夠理解並接納他人的不同意見和情感。他們在人際交往中展現出非凡的同理心，總是能夠為他人提供支持和幫助。9號人非常外向，善於與人溝通和建立深厚的關係，這使得他們在人際網絡中極具影響力。',
-          '他們的遠見讓他們能夠站在宏觀的角度思考問題，並以更全面的視野來做出決策。9號人不僅關心短期目標，更注重長期的發展和持續的影響力。他們擅長制定戰略，並能夠為團隊和組織提供穩定且具有前瞻性的方向。'
-        ],
-        careerPoints: [
-          '老闆或外交官，發揮領袖魅力',
-          '業務人員，善於與人溝通',
-          '公關或演說家，擅長傳播理念與價值'
-        ],
-        careerDeep: [
-          '9號人適合從事需要高度包容力和遠見的職業。作為領袖或外交官，他們能夠帶領團隊或國家走向更光明的未來。9號人也適合在公關、演說家等職位中發揮自己的溝通才能，將理念和價值觀傳遞給更廣泛的群體。由於他們的遠見和領導魅力，9號人也可以在業務發展或企業管理中發揮重要作用。',
-          '此外，9號人也適合從事社會服務、慈善機構等工作，通過推動社會變革和改善人類福祉來實現自己的使命。'
-        ],
-        complement: [1, 3, 5],
-        compatible: [2, 5, 7]
+        overview: '具有極強的包容性和遠見，對人性充滿理解，外向健談且在人際關係中擁有非凡吸引力。關注整體福祉，擅長長期規劃與戰略布局。',
+        traitPoints: ['包容性強，認可並支持他人', '外向健談，善於與人建立聯繫', '有遠見，擅長制定長期策略'],
+        traitDeep: '同理心深厚，能接納多元觀點並主動給予支持；習慣從宏觀大局思考，注重長期發展與持續影響力，為團隊指引前瞻方向。',
+        careerPoints: ['老闆或外交官，發揮領袖魅力', '業務人員，善於與人溝通', '公關、演說家或社會服務與慈善機構'],
+        careerDeep: '適合組織領袖、外交公關與推動社會變革的領域，能將理念與價值觀傳遞給更廣泛的群體。',
+        complement: [1, 3, 5], compatible: [2, 5, 7],
+        posHint: '宏觀、包容、大愛與整合能量'
       }
     };
 
     /**
+     * 大師數 11 / 22 / 33 專屬資料庫
+     */
+    const MASTER_DATA = {
+      11: {
+        num: 11, base: 2, title: '大師數 11｜直覺啟發者（高頻 2 號）',
+        desc: '保留 2 號人的合作與情感洞察，但具備雙倍 1 號的開創直覺。你擁有極強的靈感與洞見，容易成為他人的精神燈塔；課題在於穩定內在情緒、避免過度敏感或自我懷疑，把靈感落地執行。'
+      },
+      22: {
+        num: 22, base: 4, title: '大師數 22｜宏偉建築師（高頻 4 號）',
+        desc: '保留 4 號人的穩健規劃，同時結合雙倍 2 號的資源協調力。你具備把宏大夢想化為具體系統與現實成果的非凡潛能；課題在於克服完美主義與過度承壓，善用團隊分工完成大局。'
+      },
+      33: {
+        num: 33, base: 6, title: '大師數 33｜無私療癒導師（高頻 6 號）',
+        desc: '保留 6 號人的細節美感與責任感，並放大雙倍 3 號的表達感染力。天生具備撫慰人心、教導與服務眾人的天賦；課題在於設立健康界線，先照顧好自己，再以愛與智慧影響他人。'
+      }
+    };
+
+    /**
+     * 9 年流年循環完整資料庫
+     */
+    const FORTUNE_DATA = {
+      1: {
+        name: '播種開創年', theme: '全新九年循環的起點，適合啟動新計畫、換跑道、建立個人品牌與主動出擊。',
+        work: '大膽提案、爭取主導權或啟動副業／轉職，把想法化為第一個具體行動。',
+        love: '單身者主動認識新圈子容易有新火花；有伴者適合一起規劃新的生活目標。',
+        money: '適合投資在自我成長與生財工具上，避免過度保守而錯失初期紅利。',
+        care: '保持規律運動與充足睡眠，將高昂的衝勁轉化為可持續的體力。'
+      },
+      2: {
+        name: '蟄伏合作年', theme: '放慢腳步、深化關係與累積人脈的年份，重點在「借力使力」而非單打獨鬥。',
+        work: '多傾聽夥伴與客戶需求，適合談合作、簽約、當幕僚或打磨細節。',
+        love: '重視深度溝通與陪伴，學習表達真實感受，避免壓抑委屈導致冷戰。',
+        money: '以穩健儲蓄與保守理財為主，重大投資建議多方諮詢再決定。',
+        care: '留意情緒起伏，安排靜心、散步或與信任的朋友傾訴來釋放壓力。'
+      },
+      3: {
+        name: '萌芽表達年', theme: '創意爆發、社交活躍與被看見的年份，適合發表作品、拓展能見度。',
+        work: '多參與簡報、行銷、教學或跨界交流，好點子要立刻記錄並試水溫。',
+        love: '魅力提升、互動輕鬆有趣，多安排約會與旅行能讓感情迅速升溫。',
+        money: '社交與享樂開銷容易增加，建議先設定娛樂預算，同時開發才華變現。',
+        care: '避免熬夜與行程過滿，留白給自己消化靈感，保護喉嚨與神經系統。'
+      },
+      4: {
+        name: '紮根穩定年', theme: '務實耕耘、建立制度與打地基的年份，腳踏實地就能換來長遠安全感。',
+        work: '整理工作流程、考取證照、建立 SOP，雖然步調較沉穩但累積最扎實。',
+        love: '關係趨於務實，適合討論同居、結婚、理財等長遠承諾與生活分工。',
+        money: '檢視收支帳本、建立緊急預備金與定期定額，遠離高風險投機。',
+        care: '注意肩頸僵硬與過勞，固定伸展、健檢並維持規律作息。'
+      },
+      5: {
+        name: '變革自由年', theme: '充滿轉折、旅行、跨界與突破框架的年份，擁抱變化就會迎來新機會。',
+        work: '適合嘗試新市場、遠距工作、斜槓或調整商業模式，別被舊習慣綁住。',
+        love: '需要新鮮感與各自空間，多一起體驗新事物；單身者容易遇到特別的緣分。',
+        money: '現金流波動較大，適合多管道開源，但衝動消費前先冷靜 24 小時。',
+        care: '透過戶外活動、旅行或新興趣釋放焦躁感，維持身心彈性。'
+      },
+      6: {
+        name: '孕育責任年', theme: '聚焦家庭、團隊責任、服務與美感養成的年份，付出與收穫成正比。',
+        work: '容易被委以重任或帶領團隊，適合深耕客戶服務、顧問或美學相關專案。',
+        love: '感情與家庭成為重心，適合修補關係、照顧家人，但別忘了保留自我空間。',
+        money: '家庭、居家環境或人情支出增加，做好預算分配，正財運穩健上升。',
+        care: '別把所有責任都往身上扛，練習適度說「不」，給自己溫柔的獨處時光。'
+      },
+      7: {
+        name: '沉澱學習年', theme: '向內探索、進修專業、復盤反思與提升智慧的年份，質比量更重要。',
+        work: '適合進修、研究、寫作或優化核心技術，先蹲後跳，為明年豐收蓄力。',
+        love: '渴望心靈契合與深度對話，給彼此獨處思考的空間反而能讓感情更穩固。',
+        money: '減少無謂社交開銷，把預算投入學習與專業升級，投資宜冷靜分析數據。',
+        care: '多接觸大自然、閱讀或冥想，減少資訊焦慮，讓大腦充分充電。'
+      },
+      8: {
+        name: '結果豐收年', theme: '過去七年努力開花結果的年份，適合談升遷、業績衝刺、資產放大與掌權。',
+        work: '積極爭取資源、談判加薪或擴大事業版圖，展現專業格局與承擔力。',
+        love: '重視平等與互相成就，與伴侶一起規劃財務或人生大目標特別有利。',
+        money: '財運與變現能量最強，適合收割成果與佈局長期資產，記得做好風險控管。',
+        care: '高成就伴隨高壓力，注意血壓、睡眠與飲食均衡，別用健康換業績。'
+      },
+      9: {
+        name: '休息放下年', theme: '九年循環的總結與斷捨離之年，清理不再適合的人事物，為新週期騰出空間。',
+        work: '收尾舊專案、整理作品集、傳承經驗，暫緩盲目擴張，準備迎接明年新局。',
+        love: '誠實面對關係現況，放下過去心結或消耗型互動，讓愛回歸純粹。',
+        money: '清點負債、整理保單與閒置物品，適合做公益回饋，累積善緣。',
+        care: '允許自己放慢腳步與深度休息，做一場徹底的身心排毒與年度復盤。'
+      }
+    };
+
+    /**
+     * 九宮格 8 條連線、空缺數練習、重複數解析
+     */
+    const GRID_LINES = [
+      { id: '123', nums: [1, 2, 3], name: '123 藝術線', desc: '感性敏銳、重視美感與自我表達，具備藝術直覺與創意魅力，適合創作、設計與展現個人風格。' },
+      { id: '456', nums: [4, 5, 6], name: '456 組織線', desc: '務實有條理、兼顧規劃與彈性，擅長把複雜事務系統化落實，是團隊中極具執行力的核心支柱。' },
+      { id: '789', nums: [7, 8, 9], name: '789 權力線', desc: '具備大局觀、貴人運與影響力，重視專業權威與社會責任，容易在組織或社群中成為領導者。' },
+      { id: '147', nums: [1, 4, 7], name: '147 物質線', desc: '腳踏實地、重視實際成果與財務安全感，做事講求邏輯與證據，擅長一步步累積現實資源。' },
+      { id: '258', nums: [2, 5, 8], name: '258 感情線', desc: '情感豐沛、重情重義且表達直接，對人際氛圍極度敏銳，渴望真誠連結，也具強大感染力。' },
+      { id: '369', nums: [3, 6, 9], name: '369 智慧線', desc: '思維敏捷、記憶力與聯想力強，重視理念、創意與精神成長，擅長企劃、教學與宏觀思考。' },
+      { id: '159', nums: [1, 5, 9], name: '159 事業線', desc: '企圖心強、工作投入度高且具獨立開創性，一旦鎖定目標就會全力衝刺，適合創業或專案領軍。' },
+      { id: '357', nums: [3, 5, 7], name: '357 貴人線', desc: '人緣極佳、擅長溝通與跨界交流，總能在關鍵時刻遇到貴人相助，適合公關、業務與人脈整合。' }
+    ];
+
+    const MISSING_PRACTICE = {
+      1: '練習每天做一個「不需要徵詢他人意見」的小決定，強化獨立立場與主動發聲的勇氣。',
+      2: '練習在對話中先複述對方感受再給建議，培養換位思考與細膩傾聽的耐心。',
+      3: '練習每週公開分享一次想法或作品（貼文、簡報或口頭表達），打破過度低調的習慣。',
+      4: '練習使用待辦清單與固定時間表，把大目標拆成每天可完成的小步驟，建立穩定秩序。',
+      5: '練習每個月嘗試一件沒做過的新事物或新路線，訓練面對變動時的彈性與冒險心。',
+      6: '練習主動關心身邊人的需求並承擔一項具體責任，同時學習分辨「照顧」與「過度干涉」。',
+      7: '練習每天保留 15 分鐘安靜獨處與復盤，遇到問題先查證資料與邏輯，不急著下結論。',
+      8: '練習定期記帳與檢視財務目標，在工作上勇於談判合理回報並承擔結果。',
+      9: '練習從「整體與長期」角度看待衝突，多參與公益或跨領域交流，拓展人生格局。'
+    };
+
+    /**
      * ============================================================
-     * 3. 全息圖演算法（嚴格依 1992/05/21 驗證）
+     * 3. 核心演算法（含大師數偵測）
      * ============================================================
      */
-    function reducePair(a, b) {
+    function reduceDigit(n) {
       const steps = [];
-      let sum = a + b;
-      steps.push(`${a}+${b}=${sum}`);
-      while (sum > 9) {
-        const digits = String(sum).split('').map(Number);
-        const next = digits.reduce((acc, cur) => acc + cur, 0);
+      const masters = [];
+      let cur = Math.abs(Math.floor(Number(n) || 0));
+      steps.push(String(cur));
+      if (cur === 11 || cur === 22 || cur === 33) masters.push(cur);
+
+      while (cur > 9) {
+        const digits = String(cur).split('').map(Number);
+        const next = digits.reduce((a, b) => a + b, 0);
         steps.push(`${digits.join('+')}=${next}`);
-        sum = next;
+        if (next === 11 || next === 22 || next === 33) masters.push(next);
+        cur = next;
       }
-      return { value: sum, steps };
+      return { value: cur, steps, masters: [...new Set(masters)] };
+    }
+
+    function reducePair(a, b) {
+      const sum = a + b;
+      const r = reduceDigit(sum);
+      const steps = [`${a}+${b}=${sum}`, ...r.steps.slice(1)];
+      return { value: r.value, steps, masters: r.masters };
+    }
+
+    function sumDigits(n) {
+      return String(Math.abs(Math.floor(n))).split('').reduce((acc, ch) => acc + Number(ch), 0);
     }
 
     function calculateHologram(year, month, day) {
@@ -1545,52 +1155,75 @@
       const y1 = Number(yStr[0]), y2 = Number(yStr[1]);
       const y3 = Number(yStr[2]), y4 = Number(yStr[3]);
 
-      // 底層四碼
       const A = reducePair(d1, d2); // 入口碼
       const B = reducePair(m1, m2); // 月份碼
-      const C = reducePair(y1, y2); // 年份前兩碼
-      const D = reducePair(y3, y4); // 年份後兩碼
-
-      // 中層兩碼
+      const C = reducePair(y1, y2); // 年份前碼
+      const D = reducePair(y3, y4); // 年份後碼
       const E = reducePair(A.value, B.value); // 左合碼
       const F = reducePair(C.value, D.value); // 右合碼
+      const G = reducePair(E.value, F.value); // 主性格
 
-      // 主性格
-      const G = reducePair(E.value, F.value);
-
-      // 外圍數字：左側三碼（由左至右顯示 L3, L1, L2 -> 範例 6 2 4）
+      // 左側外圍碼（顯示 L3 L1 L2）
       const L1 = reducePair(A.value, E.value);
       const L2 = reducePair(B.value, E.value);
       const L3 = reducePair(L1.value, L2.value);
 
-      // 外圍數字：右側三碼（由左至右顯示 R1, R2, R3 -> 範例 4 5 9）
+      // 右側外圍碼（顯示 R1 R2 R3）
       const R1 = reducePair(C.value, F.value);
       const R2 = reducePair(D.value, F.value);
       const R3 = reducePair(R1.value, R2.value);
 
-      // 屋頂三碼
-      const T_L = reducePair(F.value, G.value);
-      const T_R = reducePair(E.value, G.value);
-      const T_TOP = reducePair(T_L.value, T_R.value);
+      // 頂部外圍碼
+      const TL = reducePair(F.value, G.value);
+      const TR = reducePair(E.value, G.value);
+      const TA = reducePair(TL.value, TR.value);
+
+      // 生日八位總和（輔助偵測大師數）
+      const fullSum = reduceDigit(sumDigits(year) + sumDigits(month) + sumDigits(day));
+
+      // 彙整所有出現的大師數位置
+      const masterLocations = [];
+      const checkM = (label, node) => {
+        if (node.masters && node.masters.length > 0) {
+          node.masters.forEach(m => masterLocations.push({ master: m, label }));
+        }
+      };
+      checkM('主性格 G', G);
+      checkM('入口碼 A', A);
+      checkM('月份碼 B', B);
+      checkM('年份前碼 C', C);
+      checkM('年份後碼 D', D);
+      checkM('左合碼 E', E);
+      checkM('右合碼 F', F);
+      checkM('左側外圍', L1); checkM('左側外圍', L2); checkM('左側外圍', L3);
+      checkM('右側外圍', R1); checkM('右側外圍', R2); checkM('右側外圍', R3);
+      checkM('頂部外圍', TL); checkM('頂部外圍', TR); checkM('頂部外圍', TA);
+      checkM('生日總和', fullSum);
 
       return {
         year, month, day,
         formatted: `${yStr}/${mStr}/${dStr}`,
+        digitsStr: `${yStr}${mStr}${dStr}`,
         digits: { d1, d2, m1, m2, y1, y2, y3, y4 },
         A, B, C, D, E, F, G,
-        L1, L2, L3, R1, R2, R3, T_L, T_R, T_TOP
+        L1, L2, L3, R1, R2, R3, TL, TR, TA,
+        fullSum, masterLocations
       };
     }
 
     /**
      * ============================================================
-     * 4. 狀態與主題色控制
+     * 4. 全域狀態與主題切換
      * ============================================================
      */
-    const STORAGE_KEY = 'hologram_course_roster_v1';
+    const STORAGE_KEY = 'hologram_adv_roster_v1';
     let currentHolo = null;
-    let calcViewMode = 'main'; // 'main' | 'entry'
-    let currentEncyNum = 1;
+    let activePosTab = 'G';
+    let activeEncyNum = 1;
+    let activeRelType = 'love';
+    let activeFortuneFocus = 'thisYear';
+    let nameMode = 'en';
+    let zhStrokesMap = {};
 
     function applyTheme(num) {
       const info = COURSE_DATA[num] || COURSE_DATA[2];
@@ -1602,26 +1235,55 @@
 
     /**
      * ============================================================
-     * 5. 繪製互動式 SVG 房子全息圖
+     * 5. 渲染全息圖 SVG、大師數與逐位置解讀
      * ============================================================
      */
+    function renderMasterBanner(data) {
+      const wrap = document.getElementById('masterNumberBanner');
+      const uniqueMasters = [...new Set(data.masterLocations.map(x => x.master))];
+      if (uniqueMasters.length === 0) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="master-banner">
+          <div style="margin-bottom:6px;">
+            ${uniqueMasters.map(m => {
+              const locs = [...new Set(data.masterLocations.filter(x => x.master === m).map(x => x.label))];
+              return `<span class="master-badge">✨ 大師數 ${m}（出現於：${locs.join('、')}）</span>`;
+            }).join('')}
+          </div>
+          ${uniqueMasters.map(m => `
+            <div style="margin-top:6px;">
+              <div style="font-size:12.5px;font-weight:800;color:#fcd34d;">${MASTER_DATA[m].title}</div>
+              <p style="font-size:12px;line-height:1.6;color:#fde68a;margin-top:2px;">${MASTER_DATA[m].desc}</p>
+            </div>
+          `).join('')}
+          <div style="font-size:11px;color:#fbbf24;margin-top:6px;opacity:0.9;">※ 註：大師數不改變原 1–9 主性格，但代表具備更高頻的雙倍課題與潛能。</div>
+        </div>
+      `;
+    }
+
     function renderHologramSVG(data) {
       const svg = document.getElementById('hologramSvg');
       const info = COURSE_DATA[data.G.value] || COURSE_DATA[2];
-      const { digits, A, B, C, D, E, F, G, L1, L2, L3, R1, R2, R3, T_L, T_R, T_TOP } = data;
+      const { digits, A, B, C, D, E, F, G, L1, L2, L3, R1, R2, R3, TL, TR, TA } = data;
 
       const miniSteps = (x, y, steps, color = '#94a3b8') =>
-        steps.map((s, i) =>
-          `<text x="${x}" y="${y + i * 13.5}" text-anchor="middle" font-size="11" font-weight="600" fill="${color}">${s}</text>`
-        ).join('');
+        steps.map((s, i) => `<text x="${x}" y="${y + i * 13}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${color}">${s}</text>`).join('');
 
-      const nodeBox = (cx, cy, w, h, val, isMain = false) => `
-        <g>
-          ${isMain ? `<rect x="${cx - w/2 - 5}" y="${cy - h/2 - 5}" width="${w + 10}" height="${h + 10}" rx="16" fill="${info.accent}" opacity="0.24" />` : ''}
-          <rect x="${cx - w/2}" y="${cy - h/2}" width="${w}" height="${h}" rx="11" fill="${isMain ? 'url(#mainGrad)' : '#1a253d'}" stroke="${isMain ? info.accent : '#475569'}" stroke-width="${isMain ? 2 : 1.5}" />
-          <text x="${cx}" y="${cy + (isMain ? 12 : 9)}" text-anchor="middle" font-size="${isMain ? 34 : 26}" font-weight="800" fill="#ffffff">${val}</text>
-        </g>
-      `;
+      const nodeBox = (cx, cy, w, h, val, posKey, isMain = false, hasMaster = false) => {
+        const isSel = activePosTab === posKey;
+        const stroke = isSel ? '#ffffff' : (hasMaster ? '#f59e0b' : (isMain ? info.accent : '#475569'));
+        return `
+          <g class="svg-clickable" onclick="selectPosTab('${posKey}')">
+            ${isMain ? `<rect x="${cx - w/2 - 5}" y="${cy - h/2 - 5}" width="${w + 10}" height="${h + 10}" rx="16" fill="${info.accent}" opacity="0.24" />` : ''}
+            <rect x="${cx - w/2}" y="${cy - h/2}" width="${w}" height="${h}" rx="11" fill="${isMain ? 'url(#mainGrad)' : '#1a253d'}" stroke="${stroke}" stroke-width="${isSel || isMain || hasMaster ? 2.2 : 1.5}" />
+            <text x="${cx}" y="${cy + (isMain ? 12 : 9)}" text-anchor="middle" font-size="${isMain ? 34 : 26}" font-weight="800" fill="#ffffff">${val}</text>
+            ${hasMaster ? `<circle cx="${cx + w/2 - 2}" cy="${cy - h/2 + 2}" r="6" fill="#f59e0b" /><text x="${cx + w/2 - 2}" y="${cy - h/2 + 5.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#0b0f19">★</text>` : ''}
+          </g>
+        `;
+      };
 
       const bottomBoxes = [
         { x: 118, val: digits.d1 }, { x: 162, val: digits.d2 },
@@ -1633,40 +1295,47 @@
       svg.innerHTML = `
         <defs>
           <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="${info.dark}" />
-            <stop offset="100%" stop-color="${info.accent}" />
+            <stop offset="0%" stop-color="${info.dark}" /><stop offset="100%" stop-color="${info.accent}" />
           </linearGradient>
           <marker id="arrowAccent" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${info.accent}" />
           </marker>
         </defs>
 
-        <!-- 屋頂三碼 -->
-        <circle cx="290" cy="30" r="18" fill="${info.dark}" fill-opacity="0.45" stroke="${info.accent}" stroke-width="1.6" />
-        <text x="290" y="37" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">${T_TOP.value}</text>
-        <text x="242" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${T_L.value}</text>
-        <text x="338" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${T_R.value}</text>
+        <!-- 頂部外圍碼 (TA 頂點, TL 左坡, TR 右坡) -->
+        <g class="svg-clickable" onclick="selectPosTab('TOP')">
+          <circle cx="290" cy="30" r="18" fill="${info.dark}" fill-opacity="0.48" stroke="${activePosTab === 'TOP' ? '#fff' : info.accent}" stroke-width="1.8" />
+          <text x="290" y="37" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">${TA.value}</text>
+          <text x="242" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${TL.value}</text>
+          <text x="338" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${TR.value}</text>
+        </g>
 
-        <!-- 左側三碼 (由左到右 L3, L1, L2) -->
-        <text x="82" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${L3.value}</text>
-        <text x="116" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${L1.value}</text>
-        <text x="150" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${L2.value}</text>
-        <text x="116" y="124" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">左側外圍</text>
+        <!-- 左側外圍碼 (L3, L1, L2) -->
+        <g class="svg-clickable" onclick="selectPosTab('LEFT')">
+          <rect x="60" y="80" width="112" height="48" rx="10" fill="rgba(255,255,255,0.03)" stroke="${activePosTab === 'LEFT' ? '#fff' : 'transparent'}" stroke-width="1.5" />
+          <text x="82" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${L3.value}</text>
+          <text x="116" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${L1.value}</text>
+          <text x="150" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${L2.value}</text>
+          <text x="116" y="123" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">工作能力碼</text>
+        </g>
 
-        <!-- 右側三碼 (由左到右 R1, R2, R3) -->
-        <text x="430" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${R1.value}</text>
-        <text x="464" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${R2.value}</text>
-        <text x="498" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${R3.value}</text>
-        <text x="464" y="124" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">右側外圍</text>
+        <!-- 右側外圍碼 (R1, R2, R3) -->
+        <g class="svg-clickable" onclick="selectPosTab('RIGHT')">
+          <rect x="408" y="80" width="112" height="48" rx="10" fill="rgba(255,255,255,0.03)" stroke="${activePosTab === 'RIGHT' ? '#fff' : 'transparent'}" stroke-width="1.5" />
+          <text x="430" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${R1.value}</text>
+          <text x="464" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${R2.value}</text>
+          <text x="498" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">${R3.value}</text>
+          <text x="464" y="123" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">事業發展碼</text>
+        </g>
 
-        <!-- 房子骨架線條 -->
+        <!-- 房子線條 -->
         <path d="M 88 188 L 290 68 L 492 188" fill="none" stroke="#475569" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
         <line x1="128" y1="204" x2="452" y2="204" stroke="#334155" stroke-width="5.5" stroke-linecap="round" />
         <line x1="110" y1="314" x2="470" y2="314" stroke="#334155" stroke-width="5.5" stroke-linecap="round" />
         <line x1="92" y1="436" x2="488" y2="436" stroke="#334155" stroke-width="5.5" stroke-linecap="round" />
         <line x1="290" y1="204" x2="290" y2="436" stroke="#334155" stroke-width="5.5" stroke-linecap="round" />
 
-        <!-- 計算指向箭頭 -->
+        <!-- 指向箭頭 -->
         <line x1="140" y1="454" x2="140" y2="426" stroke="${info.accent}" stroke-width="1.8" marker-end="url(#arrowAccent)" />
         <line x1="235" y1="454" x2="235" y2="426" stroke="${info.accent}" stroke-width="1.8" marker-end="url(#arrowAccent)" />
         <line x1="345" y1="454" x2="345" y2="426" stroke="${info.accent}" stroke-width="1.8" marker-end="url(#arrowAccent)" />
@@ -1676,59 +1345,118 @@
         <line x1="210" y1="234" x2="256" y2="190" stroke="${info.accent}" stroke-width="1.8" marker-end="url(#arrowAccent)" />
         <line x1="370" y1="234" x2="324" y2="190" stroke="${info.accent}" stroke-width="1.8" marker-end="url(#arrowAccent)" />
 
-        <!-- 主性格 (G) -->
+        <!-- 主性格 G -->
         <text x="290" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="${info.accent}">主性格</text>
-        ${nodeBox(290, 148, 58, 54, G.value, true)}
+        ${nodeBox(290, 148, 58, 54, G.value, 'G', true, G.masters.length > 0)}
         ${miniSteps(290, 192, [G.steps.join(' → ')], info.accent)}
 
-        <!-- 中層 (E, F) -->
-        ${nodeBox(188, 252, 50, 46, E.value)}
+        <!-- 中層 E, F -->
+        ${nodeBox(188, 252, 50, 46, E.value, 'MID', false, E.masters.length > 0)}
         ${miniSteps(188, 290, E.steps)}
-        ${nodeBox(390, 252, 50, 46, F.value)}
+        ${nodeBox(390, 252, 50, 46, F.value, 'MID', false, F.masters.length > 0)}
         ${miniSteps(390, 290, F.steps)}
 
-        <!-- 底座四碼 -->
+        <!-- 底座四碼 A, B, C, D -->
         <rect x="112" y="322" width="56" height="19" rx="9.5" fill="${info.dark}" fill-opacity="0.55" stroke="${info.accent}" stroke-width="1" />
         <text x="140" y="335" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">入口碼</text>
-        ${nodeBox(140, 369, 46, 44, A.value)}
+        ${nodeBox(140, 369, 46, 44, A.value, 'A', false, A.masters.length > 0)}
         ${miniSteps(140, 406, A.steps)}
-        ${nodeBox(235, 369, 46, 44, B.value)}
+        ${nodeBox(235, 369, 46, 44, B.value, 'BASE', false, B.masters.length > 0)}
         ${miniSteps(235, 406, B.steps)}
-        ${nodeBox(345, 369, 46, 44, C.value)}
+        ${nodeBox(345, 369, 46, 44, C.value, 'BASE', false, C.masters.length > 0)}
         ${miniSteps(345, 406, C.steps)}
-        ${nodeBox(435, 369, 46, 44, D.value)}
+        ${nodeBox(435, 369, 46, 44, D.value, 'BASE', false, D.masters.length > 0)}
         ${miniSteps(435, 406, D.steps)}
 
         <!-- 底部西元生日 -->
         <text x="58" y="473" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">西元</text>
         <text x="58" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">生日</text>
         ${bottomBoxes.map(b => `
-          <rect x="${b.x - 19}" y="456" width="38" height="40" rx="8" fill="#0b1120" stroke="#334155" stroke-width="1.3" />
+          <rect x="${b.x - 19}" y="456" width="38" height="40" rx="8" fill="#0a0f1c" stroke="#334155" stroke-width="1.3" />
           <text x="${b.x}" y="483" text-anchor="middle" font-size="20" font-weight="800" fill="#f8fafc">${b.val}</text>
         `).join('')}
-
         <text x="140" y="518" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">日期</text>
         <text x="235" y="518" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">月份</text>
         <text x="390" y="518" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">年份</text>
       `;
-
-      // 逐步計算明細
-      document.getElementById('stepsPanel').innerHTML = `
-        <div><strong>1. 底層四碼：</strong>入口碼 A(${A.steps.join('→')})、月份碼 B(${B.steps.join('→')})、年份前 C(${C.steps.join('→')})、年份後 D(${D.steps.join('→')})</div>
-        <div><strong>2. 中層兩碼：</strong>左合碼 E(${E.steps.join('→')})、右合碼 F(${F.steps.join('→')})</div>
-        <div><strong>3. 主性格：</strong>G(${G.steps.join('→')}) → <strong>${G.value}號人</strong></div>
-        <div><strong>4. 外圍數字：</strong>左側 <strong>${L3.value} ${L1.value} ${L2.value}</strong>（L1=${L1.steps.join('→')}, L2=${L2.steps.join('→')}, L3=${L3.steps.join('→')}）｜右側 <strong>${R1.value} ${R2.value} ${R3.value}</strong>（R1=${R1.steps.join('→')}, R2=${R2.steps.join('→')}, R3=${R3.steps.join('→')}）｜屋頂 <strong>${T_TOP.value}</strong>（左 ${T_L.value}、右 ${T_R.value}）</div>
-      `;
     }
+
+    function renderPositionBreakdown(data) {
+      const tabs = [
+        { key: 'G', label: `主性格 (${data.G.value})` },
+        { key: 'A', label: `入口碼 (${data.A.value})` },
+        { key: 'BASE', label: `底層碼 (${data.B.value}/${data.C.value}/${data.D.value})` },
+        { key: 'MID', label: `中層碼 (${data.E.value}/${data.F.value})` },
+        { key: 'LEFT', label: `左側工作 (${data.L3.value}-${data.L1.value}-${data.L2.value})` },
+        { key: 'RIGHT', label: `右側事業 (${data.R1.value}-${data.R2.value}-${data.R3.value})` },
+        { key: 'TOP', label: `頂部潛意識 (${data.TA.value}/${data.TL.value}/${data.TR.value})` }
+      ];
+
+      document.getElementById('posTabs').innerHTML = tabs.map(t => `
+        <button type="button" class="pos-tab ${activePosTab === t.key ? 'active' : ''}" onclick="selectPosTab('${t.key}')">${t.label}</button>
+      `).join('');
+
+      const box = document.getElementById('posDetailBox');
+      const itemBlock = (title, role, num, steps) => {
+        const info = COURSE_DATA[num];
+        return `
+          <div class="pos-grid-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+              <span style="font-size:13px;font-weight:800;color:#fff;">${title}：${info.icon} ${num}號（${info.item}）</span>
+              <button type="button" class="btn-ghost" onclick="openCharacterSheet(${num})">看完整卡</button>
+            </div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;margin-bottom:4px;">算式：${steps.join(' → ')} ｜ 位置意義：${role}</div>
+            <p class="prose-p" style="font-size:12.5px;">此位置帶有<strong>${info.posHint}</strong>，表現為「${info.aiSummary}」</p>
+          </div>
+        `;
+      };
+
+      if (activePosTab === 'G') {
+        box.innerHTML = itemBlock('主性格 G', '靈魂核心本質、人生主軸與內在決策核心', data.G.value, data.G.steps);
+      } else if (activePosTab === 'A') {
+        box.innerHTML = itemBlock('入口碼 A（日期碼）', '第一印象、起心動念、對外溝通與破冰入口', data.A.value, data.A.steps);
+      } else if (activePosTab === 'BASE') {
+        box.innerHTML =
+          itemBlock('月份碼 B', '內在情緒反應、安全感來源與原生家庭連結', data.B.value, data.B.steps) +
+          itemBlock('年份前碼 C', '世代潛意識、底層思維根基與價值觀起點', data.C.value, data.C.steps) +
+          itemBlock('年份後碼 D', '外在環境互動模式、早年資源與行動起點', data.D.value, data.D.steps);
+      } else if (activePosTab === 'MID') {
+        box.innerHTML =
+          itemBlock('左合碼 E (A+B)', '行動執行力、青年期核心課題（約 21–40 歲）', data.E.value, data.E.steps) +
+          itemBlock('右合碼 F (C+D)', '策略思維、資源整合與壯年期核心（約 41–60 歲）', data.F.value, data.F.steps);
+      } else if (activePosTab === 'LEFT') {
+        box.innerHTML =
+          itemBlock('左側外碼 L3（工作總覽）', '職場工作能力核心展現與給同事的專業印象', data.L3.value, data.L3.steps) +
+          itemBlock('左側內碼 L1 (A+E)', '面對工作任務時的起手式與推進方式', data.L1.value, data.L1.steps) +
+          itemBlock('左側內碼 L2 (B+E)', '工作壓力下的情緒調節與協作習慣', data.L2.value, data.L2.steps);
+      } else if (activePosTab === 'RIGHT') {
+        box.innerHTML =
+          itemBlock('右側內碼 R1 (C+F)', '事業佈局的長期思維與格局起點', data.R1.value, data.R1.steps) +
+          itemBlock('右側內碼 R2 (D+F)', '外部機會、合作資源與變現管道', data.R2.value, data.R2.steps) +
+          itemBlock('右側外碼 R3（事業總覽）', '事業發展天花板與社會成就的最終呈現', data.R3.value, data.R3.steps);
+      } else if (activePosTab === 'TOP') {
+        box.innerHTML =
+          itemBlock('屋頂頂點 TA (TL+TR)', '深層潛意識願景、晚年運勢與人生最終歸宿', data.TA.value, data.TA.steps) +
+          itemBlock('屋頂左坡 TL (F+G)', '內在靈魂渴望與自我實現的隱性驅動力', data.TL.value, data.TL.steps) +
+          itemBlock('屋頂右坡 TR (E+G)', '外在天命展現與影響他人的潛在能量', data.TR.value, data.TR.steps);
+      }
+    }
+
+    window.selectPosTab = function(key) {
+      activePosTab = key;
+      if (currentHolo) {
+        renderHologramSVG(currentHolo);
+        renderPositionBreakdown(currentHolo);
+      }
+    };
 
     /**
      * ============================================================
-     * 6. 產生完整課程詳解卡片（含 4 個子分頁）
+     * 6. 完整課程角色卡元件（共用：主性格、圖鑑、彈窗）
      * ============================================================
      */
     function buildFullCharacterCard(num, scopeId, badgeText = '') {
       const info = COURSE_DATA[num] || COURSE_DATA[1];
-
       const spectrumHTML = info.spectrum.map(s => {
         const isLeft = s.dom === 'left';
         return `
@@ -1759,37 +1487,31 @@
             <div class="char-hero-bgnum">${info.num}</div>
             <div style="position:relative;z-index:2;">
               <span class="hero-badge">NO.${info.num} ${badgeText ? '・' + badgeText : ''}</span>
-              <h2 style="font-size:21px;font-weight:900;line-height:1.25;">${info.num}號人：${info.title}</h2>
+              <h2 style="font-size:20px;font-weight:900;line-height:1.25;">${info.num}號人：${info.title}</h2>
             </div>
-
             <div class="item-box">
-              <div style="font-size:32px;line-height:1;">${info.icon}</div>
+              <div style="font-size:30px;line-height:1;">${info.icon}</div>
               <div>
-                <div style="font-size:12px;color:rgba(255,255,255,0.86);font-weight:600;">
-                  辦公室代表物：<strong style="font-size:15px;color:#fff;">${info.item}</strong>
+                <div style="font-size:11.5px;color:rgba(255,255,255,0.88);font-weight:600;">
+                  辦公室代表物：<strong style="font-size:14.5px;color:#fff;">${info.item}</strong>
                 </div>
-                <div style="font-size:13px;font-weight:700;margin-top:3px;line-height:1.45;">「${info.quote}」</div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:2px;line-height:1.4;">「${info.quote}」</div>
               </div>
             </div>
-
-            <div class="tag-row">
-              ${info.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}
-            </div>
+            <div class="tag-row">${info.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>
           </div>
 
-          <!-- 四大子分頁切換列 -->
           <div class="subtab-bar">
-            <button type="button" class="subtab-btn active" onclick="switchSubTab('${scopeId}', 0, this)">總覽與光譜</button>
+            <button type="button" class="subtab-btn active" onclick="switchSubTab('${scopeId}', 0, this)">總覽光譜</button>
             <button type="button" class="subtab-btn" onclick="switchSubTab('${scopeId}', 1, this)">人格特質</button>
             <button type="button" class="subtab-btn" onclick="switchSubTab('${scopeId}', 2, this)">職涯建議</button>
             <button type="button" class="subtab-btn" onclick="switchSubTab('${scopeId}', 3, this)">人際配對</button>
           </div>
 
           <div class="subtab-body">
-            <!-- 子分頁 0：總覽與光譜 -->
             <div class="subtab-pane active" data-pane="0">
               <div class="ai-box" style="border-left-color:${info.accent};">
-                <div class="ai-label" style="color:${info.accent};">✦ AI 重點摘要</div>
+                <div style="font-size:11px;font-weight:800;color:${info.accent};margin-bottom:4px;">✦ AI 重點摘要</div>
                 <p class="prose-p" style="color:#f1f5f9;font-weight:600;">${info.aiSummary}</p>
               </div>
               <div class="section-subtitle"><span class="title-bar" style="background:${info.accent};"></span>三軸性格光譜</div>
@@ -1798,36 +1520,29 @@
               <p class="prose-p">${info.overview}</p>
             </div>
 
-            <!-- 子分頁 1：人格特質詳解 -->
             <div class="subtab-pane" data-pane="1">
               <div class="section-subtitle" style="margin-top:0;"><span class="title-bar" style="background:${info.accent};"></span>核心特質重點</div>
-              <ul class="check-list">
-                ${info.traitPoints.map(p => `<li><span style="color:${info.accent};font-weight:900;">✓</span><span>${p}</span></li>`).join('')}
-              </ul>
-              <div class="section-subtitle"><span class="title-bar" style="background:${info.accent};"></span>人格特質深度解析</div>
-              ${info.traitDeep.map(p => `<p class="prose-p">${p}</p>`).join('')}
+              <ul class="check-list">${info.traitPoints.map(p => `<li><span style="color:${info.accent};font-weight:900;">✓</span><span>${p}</span></li>`).join('')}</ul>
+              <div class="section-subtitle"><span class="title-bar" style="background:${info.accent};"></span>深度解析</div>
+              <p class="prose-p">${info.traitDeep}</p>
             </div>
 
-            <!-- 子分頁 2：職涯發展建議 -->
             <div class="subtab-pane" data-pane="2">
               <div class="section-subtitle" style="margin-top:0;"><span class="title-bar" style="background:${info.accent};"></span>適合職涯方向</div>
-              <ul class="check-list">
-                ${info.careerPoints.map(p => `<li><span style="color:${info.accent};font-weight:900;">✓</span><span>${p}</span></li>`).join('')}
-              </ul>
-              <div class="section-subtitle"><span class="title-bar" style="background:${info.accent};"></span>職涯建議深度解析</div>
-              ${info.careerDeep.map(p => `<p class="prose-p">${p}</p>`).join('')}
+              <ul class="check-list">${info.careerPoints.map(p => `<li><span style="color:${info.accent};font-weight:900;">✓</span><span>${p}</span></li>`).join('')}</ul>
+              <div class="section-subtitle"><span class="title-bar" style="background:${info.accent};"></span>職涯深度解析</div>
+              <p class="prose-p">${info.careerDeep}</p>
             </div>
 
-            <!-- 子分頁 3：人際互動配對 -->
             <div class="subtab-pane" data-pane="3">
-              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">點擊下方任一號碼徽章，立即彈出該號碼完整角色卡：</p>
+              <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">點擊下方徽章可立即彈出該號碼完整角色卡：</p>
               <div class="friends-grid">
                 <div class="friends-col">
-                  <div class="friends-col-title">工作最互補</div>
+                  <div style="font-size:12px;font-weight:800;color:#fff;">工作最互補</div>
                   <div class="badge-row">${badgesHTML(info.complement)}</div>
                 </div>
                 <div class="friends-col">
-                  <div class="friends-col-title">相處最合拍</div>
+                  <div style="font-size:12px;font-weight:800;color:#fff;">相處最合拍</div>
                   <div class="badge-row">${badgesHTML(info.compatible)}</div>
                 </div>
               </div>
@@ -1842,185 +1557,460 @@
       if (!card) return;
       card.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
-      card.querySelectorAll('.subtab-pane').forEach(p => {
-        p.classList.toggle('active', Number(p.dataset.pane) === idx);
-      });
+      card.querySelectorAll('.subtab-pane').forEach(p => p.classList.toggle('active', Number(p.dataset.pane) === idx));
     };
 
     /**
      * ============================================================
-     * 7. 計算頁、圖鑑頁、雙人配對頁渲染
+     * 7. 流年 / 流月 / 流日計算與渲染
      * ============================================================
      */
-    function runCalculation() {
-      const year = parseInt(selYear.value, 10) || 1992;
-      const month = parseInt(selMonth.value, 10) || 5;
-      const day = parseInt(selDay.value, 10) || 21;
-
-      currentHolo = calculateHologram(year, month, day);
-      document.getElementById('svgDateLabel').textContent = currentHolo.formatted;
-
-      const mainNum = currentHolo.G.value;
-      const entryNum = currentHolo.A.value;
-      document.getElementById('btnModeMain').textContent = `主性格：${mainNum}號（${COURSE_DATA[mainNum].item}）`;
-      document.getElementById('btnModeEntry').textContent = `入口碼：${entryNum}號（${COURSE_DATA[entryNum].item}）`;
-
-      renderHologramSVG(currentHolo);
-      renderCalcDetail();
+    function calcFortune(birthM, birthD, targetY, targetM, targetD) {
+      const ySum = sumDigits(targetY) + sumDigits(birthM) + sumDigits(birthD);
+      const pYear = reduceDigit(ySum);
+      const pMonth = reduceDigit(pYear.value + targetM);
+      const pDay = reduceDigit(pMonth.value + targetD);
+      const nextYear = reduceDigit(sumDigits(targetY + 1) + sumDigits(birthM) + sumDigits(birthD));
+      return { pYear, nextYear, pMonth, pDay, targetY, targetM, targetD };
     }
 
-    window.setCalcViewMode = function(mode) {
-      calcViewMode = mode;
-      document.getElementById('btnModeMain').classList.toggle('active', mode === 'main');
-      document.getElementById('btnModeEntry').classList.toggle('active', mode === 'entry');
-      renderCalcDetail();
-    };
+    function renderFortune(holo) {
+      const ty = parseInt(document.getElementById('fYear').value, 10);
+      const tm = parseInt(document.getElementById('fMonth').value, 10);
+      const td = parseInt(document.getElementById('fDay').value, 10);
+      const f = calcFortune(holo.month, holo.day, ty, tm, td);
 
-    function renderCalcDetail() {
-      if (!currentHolo) return;
-      const targetNum = calcViewMode === 'main' ? currentHolo.G.value : currentHolo.A.value;
-      const badge = calcViewMode === 'main' ? '主性格解析' : '入口碼解析';
-      applyTheme(targetNum);
-      document.getElementById('calcDetailContainer').innerHTML = buildFullCharacterCard(targetNum, 'calc', badge);
-    }
+      const focusMap = {
+        thisYear: { label: `${ty} 年流年`, num: f.pYear.value, masters: f.pYear.masters },
+        nextYear: { label: `${ty + 1} 年流年`, num: f.nextYear.value, masters: f.nextYear.masters },
+        thisMonth: { label: `${ty}/${String(tm).padStart(2,'0')} 流月`, num: f.pMonth.value, masters: f.pMonth.masters },
+        thisDay: { label: `${ty}/${String(tm).padStart(2,'0')}/${String(td).padStart(2,'0')} 流日`, num: f.pDay.value, masters: f.pDay.masters }
+      };
+      const cur = focusMap[activeFortuneFocus] || focusMap.thisYear;
+      const fInfo = FORTUNE_DATA[cur.num];
 
-    // 圖鑑頁
-    function renderEncyclopedia(num) {
-      currentEncyNum = num;
-      applyTheme(num);
-      document.getElementById('encyNav').innerHTML = Object.values(COURSE_DATA).map(info => {
-        const active = info.num === num;
-        return `
-          <button
-            type="button"
-            class="ency-btn ${active ? 'active' : ''}"
-            onclick="renderEncyclopedia(${info.num})"
-            style="${active ? `background:linear-gradient(135deg,${info.dark},${info.accent});border-color:${info.accent};` : ''}"
-          >
-            <span style="font-size:20px;line-height:1;">${info.icon}</span>
-            <span style="font-size:12.5px;font-weight:900;">${info.num} 號人</span>
-            <span style="font-size:10.5px;opacity:0.88;">${info.item}</span>
-          </button>
-        `;
-      }).join('');
-      document.getElementById('encyDetailContainer').innerHTML = buildFullCharacterCard(num, 'ency', '課程完整圖鑑');
-    }
+      document.getElementById('fortuneContent').innerHTML = `
+        <div class="fortune-grid">
+          <div class="fortune-tile ${activeFortuneFocus==='thisYear'?'active':''}" onclick="setFortuneFocus('thisYear')">
+            <div style="font-size:11px;color:var(--text-muted);font-weight:700;">今年流年 (${ty})</div>
+            <div style="font-size:24px;font-weight:900;color:var(--accent);margin:2px 0;">${f.pYear.value} 號年</div>
+            <div style="font-size:12px;font-weight:800;color:#fff;">${FORTUNE_DATA[f.pYear.value].name}</div>
+            ${f.pYear.masters.length ? `<div style="font-size:10px;color:#fbbf24;margin-top:2px;">✨ 含大師數 ${f.pYear.masters.join('/')}</div>` : ''}
+          </div>
+          <div class="fortune-tile ${activeFortuneFocus==='nextYear'?'active':''}" onclick="setFortuneFocus('nextYear')">
+            <div style="font-size:11px;color:var(--text-muted);font-weight:700;">明年流年 (${ty+1})</div>
+            <div style="font-size:24px;font-weight:900;color:#38bdf8;margin:2px 0;">${f.nextYear.value} 號年</div>
+            <div style="font-size:12px;font-weight:800;color:#fff;">${FORTUNE_DATA[f.nextYear.value].name}</div>
+            ${f.nextYear.masters.length ? `<div style="font-size:10px;color:#fbbf24;margin-top:2px;">✨ 含大師數 ${f.nextYear.masters.join('/')}</div>` : ''}
+          </div>
+          <div class="fortune-tile ${activeFortuneFocus==='thisMonth'?'active':''}" onclick="setFortuneFocus('thisMonth')">
+            <div style="font-size:11px;color:var(--text-muted);font-weight:700;">當月流月 (${tm}月)</div>
+            <div style="font-size:22px;font-weight:900;color:#fff;margin:2px 0;">${f.pMonth.value} 號月</div>
+            <div style="font-size:11.5px;color:var(--text-sub);">${FORTUNE_DATA[f.pMonth.value].name.replace('年','月')}</div>
+          </div>
+          <div class="fortune-tile ${activeFortuneFocus==='thisDay'?'active':''}" onclick="setFortuneFocus('thisDay')">
+            <div style="font-size:11px;color:var(--text-muted);font-weight:700;">目標流日 (${tm}/${td})</div>
+            <div style="font-size:22px;font-weight:900;color:#fff;margin:2px 0;">${f.pDay.value} 號日</div>
+            <div style="font-size:11.5px;color:var(--text-sub);">${FORTUNE_DATA[f.pDay.value].name.replace('年','日')}</div>
+          </div>
+        </div>
 
-    // 雙人配對頁
-    function initPairSelects() {
-      const opts = Object.values(COURSE_DATA).map(i => `<option value="${i.num}">${i.num}號・${i.item}</option>`).join('');
-      document.getElementById('pairA').innerHTML = opts;
-      document.getElementById('pairB').innerHTML = opts;
-      document.getElementById('pairA').value = 2;
-      document.getElementById('pairB').value = 1;
-    }
-
-    function renderPairRosterShortcuts() {
-      const list = getRoster();
-      const wrap = document.getElementById('pairRosterWrap');
-      if (list.length === 0) {
-        wrap.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);">提示：在「名單」存入親友後，可直接在此快速點選兩人對比。</div>`;
-        return;
-      }
-      wrap.innerHTML = `
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">從已儲存名單快速帶入（點一下帶入 A，再點帶入 B）：</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          ${list.slice(0, 12).map(item => `
-            <button type="button" class="btn-ghost" onclick="pickRosterForPair(${item.mainNum}, '${escapeHtml(item.note)}')">
-              ${COURSE_DATA[item.mainNum].icon} ${escapeHtml(item.note)} (${item.mainNum}號)
-            </button>
-          `).join('')}
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="title-bar"></span><span>${cur.label}：${cur.num} 號【${fInfo.name}】</span></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);">九年循環進度（目前位於第 ${cur.num} 階段）：</div>
+          <div class="cycle-bar">
+            ${[1,2,3,4,5,6,7,8,9].map(n => `<div class="cycle-step ${n===cur.num?'active':''}">${n}</div>`).join('')}
+          </div>
+          <div class="ai-box" style="margin-top:10px;">
+            <div style="font-size:11px;font-weight:800;color:var(--accent);margin-bottom:3px;">年度／階段核心主題</div>
+            <p class="prose-p" style="color:#f1f5f9;font-weight:600;">${fInfo.theme}</p>
+          </div>
+          <div class="advice-grid">
+            <div class="advice-item"><div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:3px;">💼 工作建議</div><p class="prose-p">${fInfo.work}</p></div>
+            <div class="advice-item"><div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:3px;">❤️ 感情建議</div><p class="prose-p">${fInfo.love}</p></div>
+            <div class="advice-item"><div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:3px;">💰 金錢建議</div><p class="prose-p">${fInfo.money}</p></div>
+            <div class="advice-item"><div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:3px;">🌿 自我照顧</div><p class="prose-p">${fInfo.care}</p></div>
+          </div>
         </div>
       `;
     }
 
-    let nextPairSlot = 'A';
-    window.pickRosterForPair = function(num, name) {
-      if (nextPairSlot === 'A') {
-        document.getElementById('pairA').value = num;
-        nextPairSlot = 'B';
-        showToast(`已帶入對象 A：${name} (${num}號)`);
+    window.setFortuneFocus = function(key) {
+      activeFortuneFocus = key;
+      if (currentHolo) renderFortune(currentHolo);
+    };
+
+    /**
+     * ============================================================
+     * 8. 九宮格連線、空缺數與重複數計算與 SVG 繪製
+     * ============================================================
+     */
+    function analyzeGrid(holo) {
+      const counts = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 };
+      holo.digitsStr.split('').forEach(ch => {
+        const n = Number(ch);
+        if (n >= 1 && n <= 9) counts[n]++;
+      });
+      const activeLines = GRID_LINES.filter(l => l.nums.every(n => counts[n] > 0));
+      const inactiveLines = GRID_LINES.filter(l => !l.nums.every(n => counts[n] > 0));
+      const missing = [1,2,3,4,5,6,7,8,9].filter(n => counts[n] === 0);
+      const repeated = [1,2,3,4,5,6,7,8,9].filter(n => counts[n] >= 2);
+      return { counts, activeLines, inactiveLines, missing, repeated };
+    }
+
+    function renderGrid(holo) {
+      const res = analyzeGrid(holo);
+      const info = COURSE_DATA[holo.G.value];
+      document.getElementById('gridDigitsLabel').textContent = `生日數字：${holo.digitsStr.replace(/0/g, '')}（0不計）`;
+
+      // 標準九宮格座標：上排 3-6-9、中排 2-5-8、下排 1-4-7
+      const coords = {
+        3: { x: 65, y: 65 },  6: { x: 165, y: 65 },  9: { x: 265, y: 65 },
+        2: { x: 65, y: 165 }, 5: { x: 165, y: 165 }, 8: { x: 265, y: 165 },
+        1: { x: 65, y: 265 }, 4: { x: 165, y: 265 }, 7: { x: 265, y: 265 }
+      };
+
+      const linesSvg = res.activeLines.map(l => {
+        const p1 = coords[l.nums[0]], p3 = coords[l.nums[2]];
+        return `<line x1="${p1.x}" y1="${p1.y}" x2="${p3.x}" y2="${p3.y}" stroke="${info.accent}" stroke-width="5" stroke-linecap="round" opacity="0.55" />`;
+      }).join('');
+
+      const cellsSvg = Object.keys(coords).map(k => {
+        const n = Number(k);
+        const { x, y } = coords[n];
+        const c = res.counts[n];
+        const circles = [];
+        for (let i = 0; i < Math.min(c, 4); i++) {
+          circles.push(`<circle cx="${x}" cy="${y}" r="${24 + i * 5.5}" fill="none" stroke="${info.accent}" stroke-width="2" opacity="${0.9 - i * 0.15}" />`);
+        }
+        return `
+          <g>
+            <rect x="${x - 44}" y="${y - 44}" width="88" height="88" rx="14" fill="${c > 0 ? '#131a2a' : 'rgba(15,23,42,0.35)'}" stroke="${c > 0 ? '#334155' : '#1e293b'}" stroke-dasharray="${c > 0 ? '' : '5,4'}" stroke-width="1.5" />
+            ${circles.join('')}
+            <text x="${x}" y="${y + 8}" text-anchor="middle" font-size="24" font-weight="900" fill="${c > 0 ? '#ffffff' : '#475569'}">${n}</text>
+            ${c > 0 ? `<rect x="${x + 18}" y="${y - 38}" width="20" height="16" rx="8" fill="${info.accent}" /><text x="${x + 28}" y="${y - 26.5}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">×${c}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('gridSvg').innerHTML = linesSvg + cellsSvg;
+
+      document.getElementById('gridAnalysisContent').innerHTML = `
+        <div class="card">
+          <div class="card-header"><div class="card-title"><span class="title-bar"></span><span>已成形連線（${res.activeLines.length} / 8 條）</span></div></div>
+          ${res.activeLines.length ? `
+            <div style="margin-bottom:8px;">${res.activeLines.map(l => `<span class="line-pill active">✓ ${l.name}</span>`).join('')}</div>
+            ${res.activeLines.map(l => `
+              <div class="pos-grid-item">
+                <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:3px;">${l.name}</div>
+                <p class="prose-p" style="font-size:12.5px;">${l.desc}</p>
+              </div>
+            `).join('')}
+          ` : `<p class="prose-p">此生日在九宮格中暫無完整三點連線，代表能量分布較為分散、彈性高，不局限於單一固定模式。</p>`}
+          ${res.inactiveLines.length ? `
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted);margin-bottom:5px;">未成形連線（可透過後天修煉補足）：</div>
+            <div>${res.inactiveLines.map(l => `<span class="line-pill inactive">${l.name}</span>`).join('')}</div>
+          ` : ''}
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title"><span class="title-bar"></span><span>重複數字強弱解析（${res.repeated.length} 個）</span></div></div>
+          ${res.repeated.length ? res.repeated.map(n => {
+            const c = res.counts[n];
+            const infoN = COURSE_DATA[n];
+            const levelText = c === 2
+              ? `【出現 2 次・雙倍強化】${infoN.item}的特質（${infoN.posHint}）顯著增強，是你最容易上手的天賦優勢。`
+              : `【出現 ${c} 次・過度顯化】${infoN.item}的能量非常強烈，極具爆發力，但需刻意覺察避免過度執著或失衡。`;
+            return `
+              <div class="pos-grid-item">
+                <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;">${infoN.icon} 數字 ${n}（出現 ${c} 次）</div>
+                <p class="prose-p" style="font-size:12.5px;">${levelText}</p>
+              </div>
+            `;
+          }).join('') : `<p class="prose-p">生日中沒有重複數字，各個已出現的數字能量相當均衡。</p>`}
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title"><span class="title-bar"></span><span>空缺數與刻意練習建議（${res.missing.length} 個）</span></div></div>
+          ${res.missing.length ? res.missing.map(n => `
+            <div class="pos-grid-item">
+              <div style="font-size:13px;font-weight:800;color:#f8fafc;margin-bottom:3px;">缺數字 ${n}（${COURSE_DATA[n].item}・${COURSE_DATA[n].title}）</div>
+              <p class="prose-p" style="font-size:12.5px;">🎯 刻意練習：${MISSING_PRACTICE[n]}</p>
+            </div>
+          `).join('') : `<p class="prose-p">太少見了！你的生日涵蓋了 1–9 所有數字，能量極為完整。</p>`}
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================
+     * 9. 姓名數字計算（英文畢達哥拉斯 + 中文筆劃校準）
+     * ============================================================
+     */
+    const COMMON_STROKES = {
+      '王':4,'李':7,'張':11,'劉':15,'陳':16,'楊':13,'黃':12,'趙':14,'吳':7,'周':8,'徐':10,'孫':10,'馬':10,'朱':6,'胡':9,'林':8,'郭':15,'何':7,'高':10,'羅':20,
+      '鄭':19,'梁':11,'謝':17,'宋':7,'唐':10,'許':11,'韓':17,'馮':12,'鄧':19,'曹':11,'彭':12,'曾':12,'蕭':18,'田':5,'董':15,'潘':16,'袁':10,'蔡':17,'蔣':17,'余':7,
+      '于':3,'杜':7,'葉':15,'程':12,'蘇':22,'魏':18,'呂':7,'丁':2,'任':6,'沈':8,'姚':9,'盧':16,'姜':9,'崔':11,'鍾':17,'譚':19,'陸':16,'汪':8,'范':11,'金':8,
+      '石':5,'廖':14,'賈':13,'夏':10,'韋':9,'傅':12,'方':4,'白':5,'鄒':17,'孟':8,'熊':14,'秦':10,'邱':12,'江':7,'尹':4,'薛':19,'閻':16,'段':9,'雷':13,'侯':9,
+      '龍':16,'史':5,'陶':16,'黎':15,'賀':12,'顧':21,'毛':4,'郝':14,'龔':22,'邵':12,'萬':15,'錢':16,'嚴':20,'覃':12,'武':8,'戴':18,'莫':13,'孔':4,'向':6,'湯':13,
+      '俊':9,'安':6,'明':8,'華':14,'文':4,'豪':14,'志':7,'偉':11,'強':11,'傑':12,'宇':6,'軒':10,'辰':7,'逸':15,'澤':17,'嘉':14,'欣':8,'怡':9,'婷':12,'雅':12,
+      '慧':15,'美':9,'琳':13,'玲':10,'芳':10,'敏':11,'靜':16,'麗':19,'君':7,'涵':12,'萱':15,'語':14,'晨':11,'曦':20,'恩':10,'宥':9,'品':9,'妤':7,'晴':12,'彤':7
+    };
+
+    function estimateStroke(ch) {
+      if (COMMON_STROKES[ch]) return COMMON_STROKES[ch];
+      const code = ch.charCodeAt(0);
+      if (code >= 0x4e00 && code <= 0x9fff) return 8 + (code % 11);
+      return 1;
+    }
+
+    window.setNameMode = function(mode) {
+      nameMode = mode;
+      document.getElementById('btnNameEn').classList.toggle('active', mode === 'en');
+      document.getElementById('btnNameZh').classList.toggle('active', mode === 'zh');
+      renderNameInput();
+    };
+
+    function renderNameInput() {
+      const area = document.getElementById('nameInputArea');
+      if (nameMode === 'en') {
+        area.innerHTML = `
+          <label class="field-label" for="enNameInput">輸入英文姓名（僅計 A–Z）</label>
+          <input id="enNameInput" type="text" class="input-control input-text" value="ALEX LIN" placeholder="例如：ALEX LIN" oninput="calcEnglishName()" />
+          <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">對應表：1(AJS) 2(BKT) 3(CLU) 4(DMV) 5(ENW) 6(FOX) 7(GPY) 8(HQZ) 9(IR)</div>
+        `;
+        calcEnglishName();
       } else {
-        document.getElementById('pairB').value = num;
-        nextPairSlot = 'A';
-        showToast(`已帶入對象 B：${name} (${num}號)`);
+        area.innerHTML = `
+          <label class="field-label" for="zhNameInput">輸入中文姓名（可逐字微調康熙／實際筆劃）</label>
+          <input id="zhNameInput" type="text" class="input-control input-text" value="林俊安" placeholder="例如：林俊安" oninput="calcChineseName()" />
+          <div id="zhStrokeBoxes" class="char-stroke-grid"></div>
+        `;
+        calcChineseName();
       }
-      renderPairResult();
+    }
+
+    window.calcEnglishName = function() {
+      const raw = (document.getElementById('enNameInput')?.value || '').toUpperCase();
+      const letters = raw.replace(/[^A-Z]/g, '').split('');
+      const out = document.getElementById('nameResultArea');
+      if (letters.length === 0) {
+        out.innerHTML = `<div class="card"><p class="prose-p">請輸入英文字母以計算表現數、靈魂渴望數與人格數。</p></div>`;
+        return;
+      }
+      const vowels = new Set(['A','E','I','O','U']);
+      let allSum = 0, vowelSum = 0, consSum = 0;
+      const mapped = letters.map(ch => {
+        const val = ((ch.charCodeAt(0) - 65) % 9) + 1;
+        allSum += val;
+        if (vowels.has(ch)) vowelSum += val; else consSum += val;
+        return { ch, val, isV: vowels.has(ch) };
+      });
+      const exp = reduceDigit(allSum);
+      const soul = vowelSum > 0 ? reduceDigit(vowelSum) : null;
+      const pers = consSum > 0 ? reduceDigit(consSum) : null;
+
+      const cardRow = (title, sub, r) => {
+        if (!r) return '';
+        const info = COURSE_DATA[r.value];
+        return `
+          <div class="pos-grid-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13.5px;font-weight:800;color:#fff;">${title}：${info.icon} ${r.value}號（${info.item}）</span>
+              ${r.masters.length ? `<span class="master-badge">✨ 大師數 ${r.masters.join('/')}</span>` : ''}
+            </div>
+            <div style="font-size:11px;color:var(--accent);margin:3px 0;">${sub}｜算式：${r.steps.join(' → ')}</div>
+            <p class="prose-p" style="font-size:12.5px;">${info.aiSummary}</p>
+          </div>
+        `;
+      };
+
+      out.innerHTML = `
+        <div class="card">
+          <div class="card-header"><div class="card-title"><span class="title-bar"></span><span>字母拆解</span></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;">
+            ${mapped.map(m => `<span style="padding:4px 8px;border-radius:8px;font-size:12px;font-weight:800;background:${m.isV?'rgba(168,85,247,0.22)':'rgba(148,163,184,0.12)'};border:1px solid ${m.isV?'var(--accent)':'var(--border-subtle)'};">${m.ch}=${m.val}</span>`).join('')}
+          </div>
+          ${cardRow('表現數（全名總和）', '代表外在天賦、行事風格與人生舞台表現', exp)}
+          ${cardRow('靈魂渴望數（母音 AEIOU）', '代表內心最深層的渴望與情感驅動力', soul)}
+          ${cardRow('人格數（子音）', '代表給陌生人的第一印象與外在防護罩', pers)}
+        </div>
+      `;
+    };
+
+    window.calcChineseName = function() {
+      const raw = (document.getElementById('zhNameInput')?.value || '').trim();
+      const chars = [...raw].filter(c => c.trim());
+      const boxes = document.getElementById('zhStrokeBoxes');
+      const out = document.getElementById('nameResultArea');
+
+      if (chars.length === 0) {
+        if (boxes) boxes.innerHTML = '';
+        out.innerHTML = `<div class="card"><p class="prose-p">請輸入中文姓名以計算總筆劃生命數字。</p></div>`;
+        return;
+      }
+
+      chars.forEach((ch, idx) => {
+        const key = `${idx}_${ch}`;
+        if (zhStrokesMap[key] === undefined) zhStrokesMap[key] = estimateStroke(ch);
+      });
+
+      boxes.innerHTML = chars.map((ch, idx) => {
+        const key = `${idx}_${ch}`;
+        const st = zhStrokesMap[key];
+        return `
+          <div class="char-stroke-box">
+            <div style="font-size:18px;font-weight:900;color:#fff;">${escapeHtml(ch)}</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;">${st} 劃</div>
+            <div class="stroke-ctrl">
+              <button type="button" class="stroke-btn" onclick="adjustStroke('${key}', -1)">－</button>
+              <button type="button" class="stroke-btn" onclick="adjustStroke('${key}', 1)">＋</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const total = chars.reduce((acc, ch, idx) => acc + (zhStrokesMap[`${idx}_${ch}`] || 1), 0);
+      const r = reduceDigit(total);
+      const info = COURSE_DATA[r.value];
+
+      out.innerHTML = `
+        <div class="card">
+          <div class="card-header"><div class="card-title"><span class="title-bar"></span><span>中文姓名數字解析</span></div></div>
+          <div class="pos-grid-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:15px;font-weight:900;color:#fff;">總筆劃 ${total} 劃 → ${info.icon} ${r.value}號（${info.item}）</span>
+              ${r.masters.length ? `<span class="master-badge">✨ 大師數 ${r.masters.join('/')}</span>` : ''}
+            </div>
+            <div style="font-size:11px;color:var(--accent);margin:4px 0;">化簡過程：${r.steps.join(' → ')}</div>
+            <p class="prose-p" style="font-size:12.5px;">${info.aiSummary}</p>
+            <p class="prose-p" style="font-size:12.5px;">${info.overview}</p>
+          </div>
+        </div>
+      `;
+    };
+
+    window.adjustStroke = function(key, delta) {
+      zhStrokesMap[key] = Math.max(1, Math.min(40, (zhStrokesMap[key] || 1) + delta));
+      calcChineseName();
+    };
+
+    /**
+     * ============================================================
+     * 10. 進階雙人配對（4 種關係 + 透明計分 + 全息圖各層交叉比對）
+     * ============================================================
+     */
+    const REL_CONFIG = {
+      love: {
+        name: '感情伴侶',
+        weights: { main: 30, entry: 20, mid: 15, outer: 10, spec: 25 },
+        tip: (a, b) => `在感情中，${a.num}號（${a.item}）與${b.num}號（${b.item}）相處時，建議把彼此的「核心需求」說清楚：一方重視${a.tags[0]}，另一方重視${b.tags[0]}，先給予情緒安全感再討論生活瑣事。`,
+        pitfall: (a, b) => `避雷提醒：避免用自己的節奏要求對方（理性/感性差 ${Math.abs(a.spectrum[0].leftPct - b.spectrum[0].leftPct)}%），發生爭執時先暫停 10 分鐘再對話。`
+      },
+      work: {
+        name: '事業夥伴',
+        weights: { main: 25, entry: 10, mid: 25, outer: 25, spec: 15 },
+        tip: (a, b) => `在事業合作上，建議依照雙方優勢明確分工：${a.num}號（${a.item}）負責${a.careerPoints[0].split('，')[0]}，${b.num}號（${b.item}）負責${b.careerPoints[0].split('，')[0]}，能發揮最大槓桿。`,
+        pitfall: (a, b) => `避雷提醒：效率/隨性差 ${Math.abs(a.spectrum[1].leftPct - b.spectrum[1].leftPct)}%，專案啟動前務必先訂好里程碑與權責邊界。`
+      },
+      family: {
+        name: '親子家人',
+        weights: { main: 25, entry: 15, mid: 20, outer: 15, spec: 25 },
+        tip: (a, b) => `在親子互動中，理解天賦差異比強求一致更重要：多肯定${b.num}號（${b.item}）在「${b.title}」上的特質，用鼓勵取代比較。`,
+        pitfall: (a, b) => `避雷提醒：自我/他人導向差 ${Math.abs(a.spectrum[2].leftPct - b.spectrum[2].leftPct)}%，給予適度自主選擇權能大幅減少代溝。`
+      },
+      friend: {
+        name: '摯友社群',
+        weights: { main: 30, entry: 25, mid: 15, outer: 10, spec: 20 },
+        tip: (a, b) => `作為朋友，${a.num}號（${a.item}）與${b.num}號（${b.item}）很適合透過共同興趣或學習交流激盪火花，彼此都能從對方身上看到不同視角。`,
+        pitfall: (a, b) => `避雷提醒：尊重彼此的社交電量與回覆頻率，不把忙碌誤解為疏遠。`
+      }
     };
 
     function renderPairResult() {
-      const aNum = Number(document.getElementById('pairA').value) || 2;
-      const bNum = Number(document.getElementById('pairB').value) || 1;
-      const A = COURSE_DATA[aNum];
-      const B = COURSE_DATA[bNum];
+      const hA = calculateHologram(
+        parseInt(document.getElementById('pairAYear').value, 10),
+        parseInt(document.getElementById('pairAMonth').value, 10),
+        parseInt(document.getElementById('pairADay').value, 10)
+      );
+      const hB = calculateHologram(
+        parseInt(document.getElementById('pairBYear').value, 10),
+        parseInt(document.getElementById('pairBMonth').value, 10),
+        parseInt(document.getElementById('pairBDay').value, 10)
+      );
 
-      const aCompB = A.complement.includes(bNum);
-      const bCompA = B.complement.includes(aNum);
-      const aCompatB = A.compatible.includes(bNum);
-      const bCompatA = B.compatible.includes(aNum);
+      const A = COURSE_DATA[hA.G.value];
+      const B = COURSE_DATA[hB.G.value];
+      document.getElementById('pairABadge').textContent = `${A.icon} ${A.num}號・${A.item}`;
+      document.getElementById('pairBBadge').textContent = `${B.icon} ${B.num}號・${B.item}`;
 
-      const pills = [];
-      let tip = '';
+      const cfg = REL_CONFIG[activeRelType];
+      const W = cfg.weights;
 
-      if (aNum === bNum) {
-        pills.push({ text: '✨ 同號深度共鳴', bg: A.accent });
-        tip = `兩人同為 ${aNum}號人（${A.item}），價值觀與節奏高度一致，溝通幾乎零時差；協作時建議主動分工盲點，避免同時忽略同一類細節。`;
-      } else {
-        if (aCompB && bCompA) {
-          pills.push({ text: '🔥 雙向工作最互補', bg: '#0ea5e9' });
-        } else if (aCompB) {
-          pills.push({ text: `💼 ${bNum}號能互補${aNum}號工作`, bg: '#0284c7' });
-        } else if (bCompA) {
-          pills.push({ text: `💼 ${aNum}號能互補${bNum}號工作`, bg: '#0284c7' });
-        }
+      // 1. 主性格互動 (0~1)
+      let mainRatio = 0.62;
+      let mainNote = '彈性磨合';
+      const compAB = A.complement.includes(B.num), compBA = B.complement.includes(A.num);
+      const compatAB = A.compatible.includes(B.num), compatBA = B.compatible.includes(A.num);
+      if (A.num === B.num) { mainRatio = 0.88; mainNote = '同號深度共鳴'; }
+      else if ((compAB && compBA) || (compatAB && compatBA)) { mainRatio = 0.96; mainNote = compAB && compBA ? '雙向工作最互補' : '雙向相處最合拍'; }
+      else if (compAB || compBA || compatAB || compatBA) { mainRatio = 0.82; mainNote = '單向互補／合拍'; }
 
-        if (aCompatB && bCompatA) {
-          pills.push({ text: '💖 雙向相處最合拍', bg: '#ec4899' });
-        } else if (aCompatB) {
-          pills.push({ text: `🤝 ${aNum}號與${bNum}號相處合拍`, bg: '#db2777' });
-        } else if (bCompatA) {
-          pills.push({ text: `🤝 ${bNum}號與${aNum}號相處合拍`, bg: '#db2777' });
-        }
+      // 2. 入口碼第一印象 (A vs A)
+      const eA = COURSE_DATA[hA.A.value], eB = COURSE_DATA[hB.A.value];
+      let entryRatio = 0.65;
+      if (hA.A.value === hB.A.value) entryRatio = 0.92;
+      else if (eA.compatible.includes(hB.A.value) || eB.compatible.includes(hA.A.value)) entryRatio = 0.88;
+      else if (eA.complement.includes(hB.A.value) || eB.complement.includes(hA.A.value)) entryRatio = 0.8;
 
-        if (pills.length === 0) {
-          pills.push({ text: '⚖️ 彈性磨合型關係', bg: '#64748b' });
-        }
+      // 3. 中層行動與思維同步率 (E vs E, F vs F)
+      const midMatch = (hA.E.value === hB.E.value ? 1 : 0.65) * 0.5 + (hA.F.value === hB.F.value ? 1 : 0.65) * 0.5;
+      const midRatio = Math.min(1, midMatch + ((hA.E.value === hB.F.value || hA.F.value === hB.E.value) ? 0.15 : 0));
 
-        const diff0 = Math.abs(A.spectrum[0].leftPct - B.spectrum[0].leftPct);
-        const diff1 = Math.abs(A.spectrum[1].leftPct - B.spectrum[1].leftPct);
-        const diff2 = Math.abs(A.spectrum[2].leftPct - B.spectrum[2].leftPct);
+      // 4. 外圍碼共鳴 (L3/R3/TA)
+      let outerHits = 0;
+      if (hA.L3.value === hB.L3.value || COURSE_DATA[hA.L3.value].complement.includes(hB.L3.value)) outerHits++;
+      if (hA.R3.value === hB.R3.value || COURSE_DATA[hA.R3.value].complement.includes(hB.R3.value)) outerHits++;
+      if (hA.TA.value === hB.TA.value || COURSE_DATA[hA.TA.value].compatible.includes(hB.TA.value)) outerHits++;
+      const outerRatio = 0.55 + outerHits * 0.15;
 
-        const tips = [];
-        if (diff0 >= 30) tips.push(`「理性/感性」差異達 ${diff0}%，討論時建議先對齊情緒感受，再確認邏輯與事實。`);
-        if (diff1 >= 30) tips.push(`「效率/隨性」節奏差 ${diff1}%，合作時先訂好明確截止時間，並保留彈性執行空間。`);
-        if (diff2 >= 30) tips.push(`「自我/他人導向」差 ${diff2}%，各自尊重獨立決策權，同時多給予彼此肯定與支持。`);
-        if (tips.length === 0) tips.push('兩人的三軸性格光譜相當接近，日常溝通與工作步調容易達成共識！');
-        tip = tips.join(' ');
-      }
+      // 5. 三軸光譜同頻/互補
+      const avgDiff = [0,1,2].reduce((s, i) => s + Math.abs(A.spectrum[i].leftPct - B.spectrum[i].leftPct), 0) / 3;
+      const specRatio = activeRelType === 'work'
+        ? Math.max(0.6, 1 - Math.abs(avgDiff - 30) / 80) // 事業適度互補佳
+        : Math.max(0.55, 1 - avgDiff / 100);
 
-      const axesHTML = [0, 1, 2].map(idx => {
-        const sA = A.spectrum[idx];
-        const sB = B.spectrum[idx];
-        const diff = Math.abs(sA.leftPct - sB.leftPct);
+      const sMain = Math.round(mainRatio * W.main);
+      const sEntry = Math.round(entryRatio * W.entry);
+      const sMid = Math.round(midRatio * W.mid);
+      const sOuter = Math.round(outerRatio * W.outer);
+      const sSpec = Math.round(specRatio * W.spec);
+      const totalScore = Math.min(100, sMain + sEntry + sMid + sOuter + sSpec);
+
+      const layerComment = (n1, n2) => {
+        if (n1 === n2) return '同頻共振，想法一致';
+        if (COURSE_DATA[n1].complement.includes(n2)) return '優勢互補，彼此加分';
+        if (COURSE_DATA[n1].compatible.includes(n2)) return '相處融洽，默契佳';
+        return '不同視角，互相學習';
+      };
+
+      const axesHTML = [0,1,2].map(i => {
+        const sA = A.spectrum[i], sB = B.spectrum[i];
         return `
-          <div class="compare-axis">
-            <div class="compare-axis-head">
+          <div class="pos-grid-item">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-bottom:6px;">
               <span>${sA.left} vs. ${sA.right}</span>
-              <span style="color:var(--accent);">差異 ${diff}%</span>
+              <span style="color:var(--accent);">差異 ${Math.abs(sA.leftPct - sB.leftPct)}%</span>
             </div>
-            <div class="compare-bar-row">
-              <span style="font-size:11px;font-weight:800;color:${A.accent};">${A.num}號</span>
-              <div class="spectrum-track">
-                <div class="spectrum-fill" style="width:${sA.pct}%; ${sA.dom === 'left' ? 'margin-right:auto;' : 'margin-left:auto;'} background:linear-gradient(90deg,${A.dark},${A.accent});"></div>
-                <span class="spectrum-label">${sA.label}</span>
-              </div>
+            <div style="display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:center;margin-bottom:5px;">
+              <span style="font-size:11px;font-weight:800;color:${A.accent};">A(${A.num})</span>
+              <div class="spectrum-track"><div class="spectrum-fill" style="width:${sA.pct}%;${sA.dom==='left'?'margin-right:auto;':'margin-left:auto;'}background:linear-gradient(90deg,${A.dark},${A.accent});"></div><span class="spectrum-label">${sA.label}</span></div>
             </div>
-            <div class="compare-bar-row">
-              <span style="font-size:11px;font-weight:800;color:${B.accent};">${B.num}號</span>
-              <div class="spectrum-track">
-                <div class="spectrum-fill" style="width:${sB.pct}%; ${sB.dom === 'left' ? 'margin-right:auto;' : 'margin-left:auto;'} background:linear-gradient(90deg,${B.dark},${B.accent});"></div>
-                <span class="spectrum-label">${sB.label}</span>
-              </div>
+            <div style="display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:center;">
+              <span style="font-size:11px;font-weight:800;color:${B.accent};">B(${B.num})</span>
+              <div class="spectrum-track"><div class="spectrum-fill" style="width:${sB.pct}%;${sB.dom==='left'?'margin-right:auto;':'margin-left:auto;'}background:linear-gradient(90deg,${B.dark},${B.accent});"></div><span class="spectrum-label">${sB.label}</span></div>
             </div>
           </div>
         `;
@@ -2028,16 +2018,50 @@
 
       document.getElementById('pairResultContainer').innerHTML = `
         <div class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="title-bar"></span><span>${A.icon} ${A.num}號${A.item} × ${B.icon} ${B.num}號${B.item}</span></div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+            <div class="score-ring" style="--pct:${totalScore};">
+              <div class="score-ring-inner">
+                <span style="font-size:21px;font-weight:900;color:#fff;line-height:1;">${totalScore}</span>
+                <span style="font-size:9.5px;color:var(--text-muted);font-weight:700;">契合分</span>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:11.5px;font-weight:800;color:var(--accent);">${cfg.name}模式・${mainNote}</div>
+              <div style="font-size:15px;font-weight:900;color:#fff;margin:2px 0;">${A.icon} ${A.num}號${A.item} × ${B.icon} ${B.num}號${B.item}</div>
+              <div style="font-size:11px;color:var(--text-muted);">計分權重已依「${cfg.name}」動態調整</div>
+            </div>
           </div>
-          <div class="rel-badge-row">
-            ${pills.map(p => `<span class="rel-pill" style="background:${p.bg};">${p.text}</span>`).join('')}
+
+          <div class="ai-box">
+            <div style="font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:4px;">💡 ${cfg.name}互動建議</div>
+            <p class="prose-p" style="color:#f1f5f9;">${cfg.tip(A, B)}</p>
+            <p class="prose-p" style="color:#fde68a;font-size:12px;margin-top:6px;">⚠️ ${cfg.pitfall(A, B)}</p>
           </div>
-          <div class="ai-box" style="margin-bottom:14px;">
-            <div class="ai-label" style="color:var(--accent);">💡 互動協作提示</div>
-            <p class="prose-p" style="color:#f1f5f9;">${tip}</p>
+
+          <div class="section-subtitle"><span class="title-bar"></span>透明計分公式明細（滿分 100）</div>
+          <div style="font-size:12px;line-height:1.8;color:var(--text-sub);background:rgba(10,15,28,0.6);padding:10px 12px;border-radius:12px;margin-bottom:12px;">
+            <div>1. 主性格互動：<strong>${sMain}</strong> / ${W.main} 分（${mainNote}）</div>
+            <div>2. 入口碼第一印象 (A)：<strong>${sEntry}</strong> / ${W.entry} 分（${hA.A.value}號 vs ${hB.A.value}號）</div>
+            <div>3. 中層行動與策略 (E/F)：<strong>${sMid}</strong> / ${W.mid} 分</div>
+            <div>4. 外圍工作/事業/潛意識碼：<strong>${sOuter}</strong> / ${W.outer} 分</div>
+            <div>5. 三軸性格光譜適配：<strong>${sSpec}</strong> / ${W.spec} 分（平均差 ${Math.round(avgDiff)}%）</div>
           </div>
+
+          <div class="section-subtitle"><span class="title-bar"></span>雙方全息圖各層交叉比對</div>
+          <table class="cross-table">
+            <thead><tr><th>層級</th><th>對象 A</th><th>對象 B</th><th>互動短評</th></tr></thead>
+            <tbody>
+              <tr><td>主性格 G</td><td><strong>${hA.G.value}號</strong></td><td><strong>${hB.G.value}號</strong></td><td>${layerComment(hA.G.value, hB.G.value)}</td></tr>
+              <tr><td>入口碼 A</td><td>${hA.A.value}號</td><td>${hB.A.value}號</td><td>${layerComment(hA.A.value, hB.A.value)}</td></tr>
+              <tr><td>左合碼 E</td><td>${hA.E.value}號</td><td>${hB.E.value}號</td><td>${layerComment(hA.E.value, hB.E.value)}</td></tr>
+              <tr><td>右合碼 F</td><td>${hA.F.value}號</td><td>${hB.F.value}號</td><td>${layerComment(hA.F.value, hB.F.value)}</td></tr>
+              <tr><td>左側工作</td><td>${hA.L3.value}-${hA.L1.value}-${hA.L2.value}</td><td>${hB.L3.value}-${hB.L1.value}-${hB.L2.value}</td><td>${layerComment(hA.L3.value, hB.L3.value)}</td></tr>
+              <tr><td>右側事業</td><td>${hA.R1.value}-${hA.R2.value}-${hA.R3.value}</td><td>${hB.R1.value}-${hB.R2.value}-${hB.R3.value}</td><td>${layerComment(hA.R3.value, hB.R3.value)}</td></tr>
+              <tr><td>頂部潛意識</td><td>${hA.TA.value}(${hA.TL.value}/${hA.TR.value})</td><td>${hB.TA.value}(${hB.TL.value}/${hB.TR.value})</td><td>${layerComment(hA.TA.value, hB.TA.value)}</td></tr>
+            </tbody>
+          </table>
+
+          <div class="section-subtitle"><span class="title-bar"></span>三軸性格光譜對比</div>
           ${axesHTML}
         </div>
       `;
@@ -2045,32 +2069,17 @@
 
     /**
      * ============================================================
-     * 8. 名單管理（localStorage + 搜尋 + JSON 備份）
+     * 11. 名單管理（搜尋、排序、JSON 匯出/匯入、一鍵載入計算或配對）
      * ============================================================
      */
     function getRoster() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
     }
-
     function setRoster(arr) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-      } catch {
-        showToast('儲存空間不足');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch { showToast('儲存空間不足'); }
     }
-
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
     function renderRoster() {
@@ -2080,54 +2089,88 @@
       badge.classList.toggle('hidden', all.length === 0);
 
       const kw = (document.getElementById('rosterSearch').value || '').trim().toLowerCase();
-      const filtered = all.filter(item => {
+      const sortBy = document.getElementById('rosterSort').value;
+
+      let list = all.filter(item => {
         if (!kw) return true;
-        const text = `${item.note} ${item.formatted} ${item.mainNum}號人 ${COURSE_DATA[item.mainNum]?.item || ''}`.toLowerCase();
-        return text.includes(kw);
+        return `${item.note} ${item.formatted} ${item.mainNum}號人 ${COURSE_DATA[item.mainNum]?.item || ''}`.toLowerCase().includes(kw);
       });
 
+      if (sortBy === 'name') list.sort((a, b) => (a.note || '').localeCompare(b.note || '', 'zh-Hant'));
+      else if (sortBy === 'main') list.sort((a, b) => a.mainNum - b.mainNum);
+      else if (sortBy === 'year') list.sort((a, b) => a.year - b.year);
+
       const container = document.getElementById('rosterList');
-      if (filtered.length === 0) {
+      if (list.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center;padding:38px 16px;border-radius:18px;border:1px dashed var(--border-strong);color:var(--text-muted);">
-            <div style="font-size:30px;margin-bottom:6px;">📋</div>
-            <div style="font-size:14px;font-weight:800;color:#e2e8f0;">${all.length === 0 ? '尚無儲存的親友名單' : '找不到符合的對象'}</div>
-            <div style="font-size:12px;margin-top:4px;">在「計算」頁輸入生日與姓名後點擊「存入名單」</div>
+          <div style="text-align:center;padding:36px 14px;border-radius:18px;border:1px dashed var(--border-strong);color:var(--text-muted);">
+            <div style="font-size:28px;margin-bottom:6px;">📋</div>
+            <div style="font-size:13.5px;font-weight:800;color:#e2e8f0;">${all.length === 0 ? '尚無儲存的親友名單' : '找不到符合的對象'}</div>
+            <div style="font-size:11.5px;margin-top:4px;">在「計算」頁輸入生日後點擊「存入名單」</div>
           </div>
         `;
       } else {
-        container.innerHTML = filtered.map(item => {
+        container.innerHTML = list.map(item => {
           const m = COURSE_DATA[item.mainNum] || COURSE_DATA[1];
-          const e = COURSE_DATA[item.entryNum] || COURSE_DATA[1];
           return `
-            <div class="history-item">
-              <div class="history-main" onclick="loadRosterItem('${item.id}')">
-                <div style="font-size:15px;font-weight:800;color:#fff;">${escapeHtml(item.note)}</div>
-                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${item.formatted}</div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
-                  <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:linear-gradient(135deg,${m.dark},${m.accent});">${m.icon} ${item.mainNum}號・${m.item}</span>
-                  <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;color:#cbd5e1;background:#1e293b;">入口碼 ${item.entryNum}・${e.item}</span>
+            <div class="roster-item">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div style="font-size:14.5px;font-weight:800;color:#fff;">${escapeHtml(item.note)}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${item.formatted} ・ ${m.icon} 主性格 ${item.mainNum}號（${m.item}）｜入口碼 ${item.entryNum}</div>
                 </div>
+                <button type="button" class="btn-ghost" style="color:#fda4af;border-color:rgba(244,63,94,0.3);" onclick="deleteRosterItem('${item.id}')">刪除</button>
               </div>
-              <button type="button" class="btn-del" onclick="deleteRosterItem('${item.id}')" aria-label="刪除">🗑️</button>
+              <div style="display:flex;gap:6px;margin-top:9px;">
+                <button type="button" class="btn-secondary" style="flex:1;height:34px;font-size:11.5px;" onclick="loadRosterToCalc('${item.id}')">🏠 載入計算</button>
+                <button type="button" class="btn-secondary" style="flex:1;height:34px;font-size:11.5px;" onclick="loadRosterToPair('${item.id}','A')">⚡ 設為配對 A</button>
+                <button type="button" class="btn-secondary" style="flex:1;height:34px;font-size:11.5px;" onclick="loadRosterToPair('${item.id}','B')">⚡ 設為配對 B</button>
+              </div>
             </div>
           `;
         }).join('');
       }
-      renderPairRosterShortcuts();
+
+      // 同步更新配對頁名單快選
+      const wrap = document.getElementById('pairRosterShortcuts');
+      if (all.length === 0) {
+        wrap.innerHTML = `<div style="font-size:11px;color:var(--text-muted);">提示：存入名單後可在此快速帶入兩人對比。</div>`;
+      } else {
+        wrap.innerHTML = `
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">名單快選（點一下設 A，再點設 B）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            ${all.slice(0, 10).map(i => `<button type="button" class="btn-ghost" onclick="quickPickPair('${i.id}')">${COURSE_DATA[i.mainNum].icon} ${escapeHtml(i.note)}</button>`).join('')}
+          </div>
+        `;
+      }
     }
 
-    window.loadRosterItem = function(id) {
+    let nextPairSlot = 'A';
+    window.quickPickPair = function(id) {
+      loadRosterToPair(id, nextPairSlot, false);
+      nextPairSlot = nextPairSlot === 'A' ? 'B' : 'A';
+    };
+
+    window.loadRosterToCalc = function(id) {
       const item = getRoster().find(x => x.id === id);
       if (!item) return;
-      selYear.value = item.year;
-      selMonth.value = item.month;
-      populateDays(item.day);
-      document.getElementById('inputNote').value = item.note || '';
-      calcViewMode = 'main';
-      runCalculation();
+      selYear.value = item.year; selMonth.value = item.month; populateDays(selYear, selMonth, selDay, item.day);
+      document.getElementById('inputNote').value = item.note;
+      runAllCalculations();
       switchPage('calc');
       showToast(`已載入：${item.note}`);
+    };
+
+    window.loadRosterToPair = function(id, slot, goPage = true) {
+      const item = getRoster().find(x => x.id === id);
+      if (!item) return;
+      const p = slot === 'A' ? 'pairA' : 'pairB';
+      document.getElementById(`${p}Year`).value = item.year;
+      document.getElementById(`${p}Month`).value = item.month;
+      populateDays(document.getElementById(`${p}Year`), document.getElementById(`${p}Month`), document.getElementById(`${p}Day`), item.day);
+      renderPairResult();
+      if (goPage) switchPage('pair');
+      showToast(`已將「${item.note}」設為配對對象 ${slot}`);
     };
 
     window.deleteRosterItem = function(id) {
@@ -2138,157 +2181,388 @@
 
     /**
      * ============================================================
-     * 9. Bottom Sheet（角色卡快速檢視 / 存到桌面安裝教學）
+     * 12. 分享圖卡 (HTML5 Canvas) 與列印/PDF 報表
      * ============================================================
      */
-    const sheetEl = document.getElementById('bottomSheet');
-    const sheetTitle = document.getElementById('sheetTitle');
-    const sheetBody = document.getElementById('sheetBody');
+    function openShareSheet() {
+      if (!currentHolo) return;
+      const h = currentHolo;
+      const info = COURSE_DATA[h.G.value];
+      const note = document.getElementById('inputNote').value.trim() || '我的全息生命數字';
+      const now = new Date();
+      const f = calcFortune(h.month, h.day, now.getFullYear(), now.getMonth() + 1, now.getDate());
+      const grid = analyzeGrid(h);
+      const uniqueMasters = [...new Set(h.masterLocations.map(x => x.master))];
 
+      // 建立高解析度 Canvas (750x1120)
+      const canvas = document.createElement('canvas');
+      canvas.width = 750; canvas.height = 1120;
+      const ctx = canvas.getContext('2d');
+
+      // 背景漸層
+      const bgGrad = ctx.createLinearGradient(0, 0, 750, 1120);
+      bgGrad.addColorStop(0, '#0b0f19');
+      bgGrad.addColorStop(0.5, '#131a2a');
+      bgGrad.addColorStop(1, '#090d16');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 750, 1120);
+
+      // 頂部主題色 Banner
+      const heroGrad = ctx.createLinearGradient(40, 40, 710, 320);
+      heroGrad.addColorStop(0, info.dark);
+      heroGrad.addColorStop(1, info.accent);
+      ctx.fillStyle = heroGrad;
+      roundRect(ctx, 40, 40, 670, 290, 28); ctx.fill();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.font = '900 180px sans-serif';
+      ctx.fillText(String(info.num), 540, 240);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px sans-serif';
+      ctx.fillText(`${note}  ｜  ${h.formatted}`, 72, 95);
+      ctx.font = '900 44px sans-serif';
+      ctx.fillText(`${info.num}號人：${info.title}`, 72, 160);
+      ctx.font = '700 26px sans-serif';
+      ctx.fillText(`辦公室代表物：${info.icon} ${info.item}`, 72, 212);
+      ctx.font = '600 21px sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillText(`「${info.quote}」`, 72, 260);
+      ctx.font = '700 18px sans-serif';
+      ctx.fillText(info.tags.join('  '), 72, 304);
+
+      // 全息圖精簡數字區塊
+      ctx.fillStyle = '#182238';
+      roundRect(ctx, 40, 360, 670, 260, 24); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 20px sans-serif';
+      ctx.fillText('全息圖核心密碼', 70, 404);
+
+      const cols = [
+        { k: '主性格 G', v: `${h.G.value}號` },
+        { k: '入口碼 A', v: `${h.A.value}號` },
+        { k: '中層 E / F', v: `${h.E.value} / ${h.F.value}` },
+        { k: '左側工作碼', v: `${h.L3.value}-${h.L1.value}-${h.L2.value}` },
+        { k: '右側事業碼', v: `${h.R1.value}-${h.R2.value}-${h.R3.value}` },
+        { k: '頂部潛意識', v: `${h.TA.value} (${h.TL.value}/${h.TR.value})` }
+      ];
+      cols.forEach((c, idx) => {
+        const cx = 70 + (idx % 3) * 215;
+        const cy = 445 + Math.floor(idx / 3) * 85;
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 18px sans-serif'; ctx.fillText(c.k, cx, cy);
+        ctx.fillStyle = idx === 0 ? info.accent : '#ffffff'; ctx.font = '900 30px sans-serif'; ctx.fillText(c.v, cx, cy + 38);
+      });
+
+      // 大師數 / 流年 / 九宮格連線
+      ctx.fillStyle = '#182238';
+      roundRect(ctx, 40, 648, 670, 360, 24); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 24px sans-serif';
+      ctx.fillText(`📅 ${now.getFullYear()} 流年：${f.pYear.value} 號【${FORTUNE_DATA[f.pYear.value].name}】`, 70, 705);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 20px sans-serif';
+      ctx.fillText(`本月流月：${f.pMonth.value} 號月 ｜ 今日流日：${f.pDay.value} 號日`, 70, 745);
+
+      ctx.fillStyle = '#fbbf24'; ctx.font = '800 22px sans-serif';
+      ctx.fillText(`✨ 大師數偵測：${uniqueMasters.length ? uniqueMasters.join('、') : '無（純粹 1–9 能量）'}`, 70, 805);
+
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 22px sans-serif';
+      const lineNames = grid.activeLines.length ? grid.activeLines.map(l => l.name).join('、') : '能量均衡分布（無三點連線）';
+      ctx.fillText('🔲 九宮格已成形連線：', 70, 865);
+      ctx.fillStyle = info.accent; ctx.font = '700 21px sans-serif';
+      ctx.fillText(lineNames.slice(0, 28), 70, 902);
+      if (lineNames.length > 28) ctx.fillText(lineNames.slice(28, 56), 70, 934);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '600 19px sans-serif';
+      ctx.fillText(`空缺數練習：${grid.missing.length ? grid.missing.join('、') : '無空缺數'}`, 70, 978);
+
+      // 頁尾
+      ctx.fillStyle = '#64748b'; ctx.font = '600 18px sans-serif';
+      ctx.fillText('全息圖生命數字 App・林俊安生命數字課程進階版', 175, 1068);
+
+      const dataUrl = canvas.toDataURL('image/png');
+
+      // 準備列印報表內容
+      document.getElementById('printReport').innerHTML = `
+        <h1>全息圖生命數字解析報表｜${escapeHtml(note)}（${h.formatted}）</h1>
+        <div class="pr-box">
+          <h2>1. 主性格與全息圖密碼</h2>
+          <p><strong>主性格：${info.num}號人（${info.item}・${info.title}）</strong> —「${info.quote}」</p>
+          <p>入口碼 A：${h.A.value} ｜ 月份碼 B：${h.B.value} ｜ 年份前 C：${h.C.value} ｜ 年份後 D：${h.D.value}</p>
+          <p>中層 E/F：${h.E.value} / ${h.F.value} ｜ 左側工作碼：${h.L3.value}-${h.L1.value}-${h.L2.value} ｜ 右側事業碼：${h.R1.value}-${h.R2.value}-${h.R3.value} ｜ 頂部潛意識：${h.TA.value}(${h.TL.value}/${h.TR.value})</p>
+          <p>大師數：${uniqueMasters.length ? uniqueMasters.join('、') : '無'}</p>
+        </div>
+        <div class="pr-box">
+          <h2>2. 核心解析與職涯建議</h2>
+          <p>${info.aiSummary} ${info.overview}</p>
+          <p><strong>人格特質：</strong>${info.traitPoints.join('；')}</p>
+          <p><strong>職涯建議：</strong>${info.careerPoints.join('；')}</p>
+        </div>
+        <div class="pr-box">
+          <h2>3. ${now.getFullYear()} 流年運勢（${f.pYear.value} 號・${FORTUNE_DATA[f.pYear.value].name}）</h2>
+          <p>${FORTUNE_DATA[f.pYear.value].theme}</p>
+          <p>工作：${FORTUNE_DATA[f.pYear.value].work} ｜ 感情：${FORTUNE_DATA[f.pYear.value].love}</p>
+        </div>
+        <div class="pr-box">
+          <h2>4. 九宮格連線與空缺數</h2>
+          <p>已成形連線：${lineNames}</p>
+          <p>空缺數：${grid.missing.length ? grid.missing.join('、') : '無'}</p>
+        </div>
+      `;
+
+      openSheet('📸 分享圖卡與列印報表', `
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">手機可直接<strong>長按下方圖片儲存到相簿</strong>，或點擊按鈕下載 PNG／列印 PDF：</p>
+        <img src="${dataUrl}" alt="全息圖分享圖卡" style="width:100%;border-radius:16px;border:1px solid var(--border-strong);margin-bottom:12px;" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <a href="${dataUrl}" download="全息生命數字_${h.formatted.replace(/\//g,'')}.png" class="btn-primary" style="text-decoration:none;">⬇️ 下載 PNG 圖卡</a>
+          <button type="button" class="btn-secondary" style="height:42px;" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+        </div>
+      `);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    /**
+     * ============================================================
+     * 13. JSON 匯出 / 匯入與安裝說明彈窗
+     * ============================================================
+     */
+    function openExportSheet() {
+      const jsonStr = JSON.stringify(getRoster(), null, 2);
+      openSheet('📤 匯出名單 JSON 備份', `
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">可下載 .json 備份檔，或直接一鍵複製 JSON 文字存到記事本：</p>
+        <textarea id="exportJsonText" class="input-control" readonly>${escapeHtml(jsonStr)}</textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-primary" onclick="copyText('exportJsonText')">📋 複製 JSON 文字</button>
+          <button type="button" class="btn-secondary" style="height:42px;" onclick="downloadRosterJson()">⬇️ 下載 .json 檔</button>
+        </div>
+      `);
+    }
+
+    function openImportSheet() {
+      openSheet('📥 匯入名單 JSON 備份', `
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">選擇 .json 檔案，或直接貼上備份的 JSON 文字：</p>
+        <input type="file" id="sheetImportFile" accept="application/json,.json" style="margin-bottom:10px;font-size:12px;color:#cbd5e1;width:100%;" onchange="handleImportFile(event)" />
+        <textarea id="importJsonText" class="input-control" placeholder="在此貼上 JSON 陣列內容..."></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-primary" onclick="applyImportJson('merge')">➕ 合併匯入</button>
+          <button type="button" class="btn-secondary" style="height:42px;" onclick="applyImportJson('replace')">🔄 覆蓋匯入</button>
+        </div>
+      `);
+    }
+
+    window.copyText = function(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.select(); el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿！');
+      } catch {
+        showToast('請手動全選複製');
+      }
+    };
+
+    window.downloadRosterJson = function() {
+      const blob = new Blob([JSON.stringify(getRoster(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '全息生命數字_名單備份.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載名單備份檔');
+    };
+
+    window.handleImportFile = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById('importJsonText').value = reader.result; };
+      reader.readAsText(file);
+    };
+
+    window.applyImportJson = function(mode) {
+      try {
+        const parsed = JSON.parse(document.getElementById('importJsonText').value);
+        if (!Array.isArray(parsed)) throw new Error();
+        const valid = parsed.filter(x => x && x.year && x.month && x.day && x.mainNum);
+        const finalArr = mode === 'merge' ? [...valid, ...getRoster()].slice(0, 120) : valid.slice(0, 120);
+        setRoster(finalArr);
+        renderRoster();
+        closeSheet();
+        showToast(`成功匯入 ${valid.length} 筆名單`);
+      } catch {
+        showToast('匯入失敗：JSON 格式不正確');
+      }
+    };
+
+    function openInstallSheet() {
+      openSheet('📲 安裝到手機桌面（離線 App）', `
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text-sub);margin-bottom:12px;">
+          本程式為 <strong>100% 純原生離線單檔</strong>，可上傳至 GitHub Pages 或存於手機本機，加入主畫面後即可全螢幕秒開。
+        </p>
+        <div class="pos-grid-item">
+          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:5px;">🤖 Android（Chrome / 三星瀏覽器）</div>
+          <p class="prose-p" style="font-size:12px;">點擊瀏覽器右上角「⋮」→「加到主畫面」或「安裝應用程式」，確認名稱即可在桌面建立圖示。</p>
+        </div>
+        <div class="pos-grid-item">
+          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:5px;">🍎 iPhone / iPad（Safari）</div>
+          <p class="prose-p" style="font-size:12px;">點擊底部「分享（方框向上箭頭）」→ 往下滑點「加入主畫面」→ 點「新增」即可。</p>
+        </div>
+      `);
+    }
+
+    /**
+     * ============================================================
+     * 14. 圖鑑、彈窗、分頁與初始化
+     * ============================================================
+     */
+    function renderEncyclopedia(num) {
+      activeEncyNum = num;
+      applyTheme(num);
+      document.getElementById('encyNav').innerHTML = Object.values(COURSE_DATA).map(info => {
+        const active = info.num === num;
+        return `
+          <button type="button" class="ency-btn ${active?'active':''}" onclick="renderEncyclopedia(${info.num})"
+            style="${active?`background:linear-gradient(135deg,${info.dark},${info.accent});border-color:${info.accent};`:''}">
+            <span style="font-size:18px;line-height:1;">${info.icon}</span>
+            <span style="font-size:12px;font-weight:900;">${info.num}號人</span>
+            <span style="font-size:10px;opacity:0.88;">${info.item}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('encyDetailContainer').innerHTML = buildFullCharacterCard(num, 'ency', '課程完整圖鑑');
+    }
+
+    const sheetEl = document.getElementById('bottomSheet');
     function openSheet(title, html) {
-      sheetTitle.textContent = title;
-      sheetBody.innerHTML = html;
-      sheetBody.scrollTop = 0;
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBody').innerHTML = html;
+      document.getElementById('sheetBody').scrollTop = 0;
       sheetEl.classList.add('open');
     }
-
-    function closeSheet() {
-      sheetEl.classList.remove('open');
-    }
-
+    function closeSheet() { sheetEl.classList.remove('open'); }
     window.openCharacterSheet = function(num) {
       const info = COURSE_DATA[num];
       openSheet(`${info.num}號人｜${info.item} 完整詳解`, buildFullCharacterCard(num, 'modal', '快速檢視'));
     };
 
-    function openInstallSheet() {
-      openSheet('📲 存到手機桌面（離線 App）', `
-        <p style="font-size:13px;line-height:1.65;color:var(--text-sub);margin-bottom:14px;">
-          本程式為 <strong>100% 純原生離線單檔</strong>，不需網路即可隨時查詢全息圖與完整課程詳解。
-        </p>
-        <button type="button" class="btn-primary" style="width:100%;" onclick="downloadOfflineApp()">
-          ⬇️ 一鍵下載離線 App (.html)
-        </button>
-        <div class="guide-box">
-          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:6px;">🤖 Android（Chrome / 三星瀏覽器）</div>
-          <ol class="guide-steps">
-            <li>用 Chrome 或三星瀏覽器開啟此網頁或下載的檔案。</li>
-            <li>點擊瀏覽器選單「<strong>⋮</strong>」或右下角「<strong>≡</strong>」。</li>
-            <li>選擇「<strong>加到主畫面</strong>」或「<strong>安裝應用程式</strong>」。</li>
-            <li>點擊新增後，桌面即會出現專屬圖示，隨時點開！</li>
-          </ol>
-        </div>
-        <div class="guide-box">
-          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:6px;">🍎 iPhone / iPad（Safari）</div>
-          <ol class="guide-steps">
-            <li>使用內建 <strong>Safari</strong> 瀏覽器開啟本頁面。</li>
-            <li>點擊底部工具列正中央的「<strong>分享（方框向上箭頭）</strong>」。</li>
-            <li>往下滑動並選擇「<strong>加入主畫面</strong>」。</li>
-            <li>點擊右上角「<strong>新增</strong>」，即可全螢幕離線使用！</li>
-          </ol>
-        </div>
-      `);
-    }
-
-    window.downloadOfflineApp = function() {
-      try {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = '全息生命數字課程App.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('已開始下載「全息生命數字課程App.html」');
-      } catch {
-        showToast('下載失敗，請使用瀏覽器另存網頁');
-      }
-    };
-
-    /**
-     * ============================================================
-     * 10. 分頁切換、Toast 與初始化
-     * ============================================================
-     */
-    function switchPage(pageName) {
-      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(`page-${pageName}`);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.tab-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === pageName);
-      });
-      document.getElementById('appContent').scrollTop = 0;
-
-      if (pageName === 'calc' && currentHolo) {
-        applyTheme(calcViewMode === 'main' ? currentHolo.G.value : currentHolo.A.value);
-      } else if (pageName === 'encyclopedia') {
-        applyTheme(currentEncyNum);
-      }
-    }
-
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
+      el.textContent = msg; el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function switchPage(pageName) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`page-${pageName}`).classList.add('active');
+      document.querySelectorAll('.tab-item').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
+      document.getElementById('appContent').scrollTop = 0;
+      if (pageName === 'calc' && currentHolo) applyTheme(currentHolo.G.value);
+      else if (pageName === 'encyclopedia') applyTheme(activeEncyNum);
+    }
+
+    function populateYears(sel, start = 2035, end = 1920) {
+      let h = ''; for (let y = start; y >= end; y--) h += `<option value="${y}">${y} 年</option>`;
+      sel.innerHTML = h;
+    }
+    function populateMonths(sel) {
+      let h = ''; for (let m = 1; m <= 12; m++) h += `<option value="${m}">${String(m).padStart(2,'0')} 月</option>`;
+      sel.innerHTML = h;
+    }
+    function populateDays(selY, selM, selD, keepDay) {
+      const y = parseInt(selY.value, 10) || 1992, m = parseInt(selM.value, 10) || 5;
+      const maxD = new Date(y, m, 0).getDate();
+      const target = Math.min(keepDay || parseInt(selD.value, 10) || 1, maxD);
+      let h = ''; for (let d = 1; d <= maxD; d++) h += `<option value="${d}" ${d===target?'selected':''}>${String(d).padStart(2,'0')} 日</option>`;
+      selD.innerHTML = h;
     }
 
     const selYear = document.getElementById('selYear');
     const selMonth = document.getElementById('selMonth');
     const selDay = document.getElementById('selDay');
 
-    function populateYears() {
-      let html = '';
-      for (let y = 2035; y >= 1920; y--) html += `<option value="${y}">${y} 年</option>`;
-      selYear.innerHTML = html;
-    }
-
-    function populateMonths() {
-      let html = '';
-      for (let m = 1; m <= 12; m++) html += `<option value="${m}">${String(m).padStart(2, '0')} 月</option>`;
-      selMonth.innerHTML = html;
-    }
-
-    function populateDays(keepDay) {
+    function runAllCalculations() {
       const y = parseInt(selYear.value, 10) || 1992;
       const m = parseInt(selMonth.value, 10) || 5;
-      const maxD = new Date(y, m, 0).getDate();
-      const target = Math.min(keepDay || parseInt(selDay.value, 10) || 1, maxD);
-      let html = '';
-      for (let d = 1; d <= maxD; d++) html += `<option value="${d}" ${d === target ? 'selected' : ''}>${String(d).padStart(2, '0')} 日</option>`;
-      selDay.innerHTML = html;
+      const d = parseInt(selDay.value, 10) || 21;
+      currentHolo = calculateHologram(y, m, d);
+
+      applyTheme(currentHolo.G.value);
+      document.getElementById('svgDateLabel').textContent = currentHolo.formatted;
+      renderMasterBanner(currentHolo);
+      renderHologramSVG(currentHolo);
+      renderPositionBreakdown(currentHolo);
+      document.getElementById('mainCharCardWrap').innerHTML = buildFullCharacterCard(currentHolo.G.value, 'main', '主性格詳解');
+      renderFortune(currentHolo);
+      renderGrid(currentHolo);
     }
 
-    // 事件綁定
-    document.querySelectorAll('.tab-item').forEach(btn => {
-      btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    function setTodayFortuneInputs() {
+      const now = new Date();
+      document.getElementById('fYear').value = now.getFullYear();
+      document.getElementById('fMonth').value = now.getMonth() + 1;
+      populateDays(document.getElementById('fYear'), document.getElementById('fMonth'), document.getElementById('fDay'), now.getDate());
+    }
+
+    // 綁定所有互動事件
+    document.querySelectorAll('.tab-item').forEach(b => b.addEventListener('click', () => switchPage(b.dataset.page)));
+    document.querySelectorAll('.pill-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.pill-tab').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.querySelectorAll('.calc-subpane').forEach(p => p.classList.remove('active'));
+        document.getElementById(`sub-${b.dataset.sub}`).classList.add('active');
+      });
     });
+    document.querySelectorAll('#relTypeBar .rel-type-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#relTypeBar .rel-type-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeRelType = b.dataset.rel;
+        renderPairResult();
+      });
+    });
+
+    document.getElementById('btnOpenShare').addEventListener('click', openShareSheet);
     document.getElementById('btnOpenInstall').addEventListener('click', openInstallSheet);
     document.getElementById('btnCloseSheet').addEventListener('click', closeSheet);
-    sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl) closeSheet(); });
+    sheetEl.addEventListener('click', e => { if (e.target === sheetEl) closeSheet(); });
+    document.getElementById('btnOpenExport').addEventListener('click', openExportSheet);
+    document.getElementById('btnOpenImport').addEventListener('click', openImportSheet);
 
-    document.getElementById('btnToggleSteps').addEventListener('click', () => {
-      const panel = document.getElementById('stepsPanel');
-      const isOpen = panel.classList.toggle('open');
-      document.getElementById('stepsArrow').textContent = isOpen ? '▲' : '▼';
+    selYear.addEventListener('change', () => { populateDays(selYear, selMonth, selDay); runAllCalculations(); });
+    selMonth.addEventListener('change', () => { populateDays(selYear, selMonth, selDay); runAllCalculations(); });
+    selDay.addEventListener('change', runAllCalculations);
+
+    ['fYear','fMonth','fDay'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (id !== 'fDay') populateDays(document.getElementById('fYear'), document.getElementById('fMonth'), document.getElementById('fDay'));
+        if (currentHolo) renderFortune(currentHolo);
+      });
+    });
+    document.getElementById('btnTodayFortune').addEventListener('click', () => {
+      setTodayFortuneInputs();
+      if (currentHolo) renderFortune(currentHolo);
+      showToast('已切回今日流年／流月／流日');
     });
 
-    selYear.addEventListener('change', () => { populateDays(); runCalculation(); });
-    selMonth.addEventListener('change', () => { populateDays(); runCalculation(); });
-    selDay.addEventListener('change', () => runCalculation());
+    ['pairA','pairB'].forEach(p => {
+      const y = document.getElementById(`${p}Year`), m = document.getElementById(`${p}Month`), d = document.getElementById(`${p}Day`);
+      y.addEventListener('change', () => { populateDays(y, m, d); renderPairResult(); });
+      m.addEventListener('change', () => { populateDays(y, m, d); renderPairResult(); });
+      d.addEventListener('change', renderPairResult);
+    });
 
     document.getElementById('btnExample').addEventListener('click', () => {
-      selYear.value = 1992;
-      selMonth.value = 5;
-      populateDays(21);
+      selYear.value = 1992; selMonth.value = 5; populateDays(selYear, selMonth, selDay, 21);
       document.getElementById('inputNote').value = '課程範例';
-      runCalculation();
-      showToast('已載入課程範例 1992/05/21');
+      runAllCalculations();
+      showToast('已載入課程驗證範例 1992/05/21');
     });
 
     document.getElementById('btnSaveRecord').addEventListener('click', () => {
@@ -2297,69 +2571,36 @@
       const list = getRoster();
       list.unshift({
         id: String(Date.now()),
-        year: currentHolo.year,
-        month: currentHolo.month,
-        day: currentHolo.day,
-        formatted: currentHolo.formatted,
-        mainNum: currentHolo.G.value,
-        entryNum: currentHolo.A.value,
-        note
+        year: currentHolo.year, month: currentHolo.month, day: currentHolo.day,
+        formatted: currentHolo.formatted, mainNum: currentHolo.G.value, entryNum: currentHolo.A.value, note
       });
-      setRoster(list.slice(0, 100));
+      setRoster(list.slice(0, 120));
       renderRoster();
       showToast(`已存入名單「${note}」`);
     });
 
-    document.getElementById('pairA').addEventListener('change', renderPairResult);
-    document.getElementById('pairB').addEventListener('change', renderPairResult);
     document.getElementById('rosterSearch').addEventListener('input', renderRoster);
-
-    document.getElementById('btnExportJson').addEventListener('click', () => {
-      const list = getRoster();
-      if (list.length === 0) { showToast('目前沒有名單可匯出'); return; }
-      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '全息生命數字_名單備份.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('已匯出名單備份檔');
-    });
-
-    const importInput = document.getElementById('importFileInput');
-    document.getElementById('btnImportJson').addEventListener('click', () => importInput.click());
-    importInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error();
-          const valid = parsed.filter(x => x && x.year && x.month && x.day && x.mainNum);
-          setRoster(valid.slice(0, 100));
-          renderRoster();
-          showToast(`成功匯入 ${valid.length} 筆名單`);
-        } catch {
-          showToast('匯入失敗：JSON 格式不正確');
-        }
-        importInput.value = '';
-      };
-      reader.readAsText(file);
-    });
+    document.getElementById('rosterSort').addEventListener('change', renderRoster);
 
     // 啟動初始化
     window.addEventListener('DOMContentLoaded', () => {
-      populateYears();
-      populateMonths();
-      selYear.value = 1992;
-      selMonth.value = 5;
-      populateDays(21);
-      initPairSelects();
-      runCalculation();
+      populateYears(selYear); populateMonths(selMonth);
+      selYear.value = 1992; selMonth.value = 5; populateDays(selYear, selMonth, selDay, 21);
+
+      populateYears(document.getElementById('fYear'), 2045, 2000);
+      populateMonths(document.getElementById('fMonth'));
+      setTodayFortuneInputs();
+
+      ['pairA','pairB'].forEach((p, i) => {
+        const y = document.getElementById(`${p}Year`), m = document.getElementById(`${p}Month`), d = document.getElementById(`${p}Day`);
+        populateYears(y); populateMonths(m);
+        y.value = i === 0 ? 1992 : 1990;
+        m.value = i === 0 ? 5 : 10;
+        populateDays(y, m, d, i === 0 ? 21 : 12);
+      });
+
+      runAllCalculations();
+      renderNameInput();
       renderEncyclopedia(1);
       renderRoster();
       renderPairResult();
